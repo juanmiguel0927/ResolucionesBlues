@@ -93,114 +93,114 @@ const App = {
         ],
         standardsByStyle: {
             blues: [
-                { id: 'blues12', name: 'Blues 12 Compases Estándar (I7–IV7–V7)', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 5:7 0:7 7:7' },
-                { id: 'blues12Quick', name: 'Blues 12 Compases (Quick Change)', chords: '0:7 5:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 5:7 0:7 7:7' },
-                { id: 'bluesMinor12', name: 'Blues Menor 12 Compases (Im7–IVm7–V7)', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 0:m7 0:m7 8:7 7:7 0:m7 7:7' },
-                { id: 'billiesBounce', name: "Billie's Bounce (Charlie Parker)", chords: '0:7 5:7 0:7 0:7 5:7 6:dim7 0:7 9:7 2:m7 7:7 0:7 7:7' },
-                { id: 'nowsTheTime', name: "Now's the Time (Charlie Parker)", chords: '0:7 5:7 0:7 0:7 5:7 5:7 0:7 9:7 2:m7 7:7 0:7 7:7' },
-                { id: 'tenorMadness', name: 'Tenor Madness (Sonny Rollins)', chords: '0:7 5:7 0:7 0:7 5:7 6:dim7 0:7 0:7 2:m7 7:7 0:7 7:7' },
-                { id: 'cJamBlues', name: 'C Jam Blues (Duke Ellington)', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 2:m7 7:7 0:7 7:7' },
-                { id: 'blueMonk', name: 'Blue Monk (Thelonious Monk)', chords: '0:7 5:7 0:7 0:7 5:7 6:dim7 0:7 0:7 7:7 5:7 0:7 7:7' },
-                { id: 'straightNoChaser', name: 'Straight, No Chaser (Thelonious Monk)', chords: '0:7 5:7 0:7 0:7 5:7 5:7 0:7 9:7 2:m7 7:7 0:7 7:7' },
-                { id: 'freddieFreeloader', name: 'Freddie Freeloader (Miles Davis)', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 5:7 0:7 8:7' },
-                { id: 'allBlues', name: 'All Blues (Miles Davis)', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 8:7 0:7 0:7' },
-                { id: 'bagsGroove', name: "Bags' Groove (Milt Jackson)", chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 2:m7 7:7 0:7 7:7' },
-                { id: 'equinox', name: 'Equinox (John Coltrane — Blues Menor)', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 0:m7 0:m7 8:7 7:7 0:m7 0:m7' },
-                { id: 'mrPC', name: 'Mr. P.C. (John Coltrane — Blues Menor)', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 0:m7 0:m7 8:7 7:7 0:m7 7:7' },
-                { id: 'footprints', name: 'Footprints (Wayne Shorter)', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 0:m7 0:m7 6:m7b5 5:7 0:m7 0:m7' },
-                { id: 'stolenMoments', name: 'Stolen Moments (Oliver Nelson)', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 0:m7 0:m7 2:m7 3:m7 0:m7 7:7' },
-                { id: 'auPrivave', name: 'Au Privave (Charlie Parker)', chords: '0:7 2:m7 0:7 7:m7 5:7 5:m7 0:7 9:7 2:m7 7:7 0:7 7:7' },
-                { id: 'bluesForAlice', name: 'Blues for Alice (Bird Blues)', chords: '0:maj7 11:m7b5 9:m7 7:m7 5:7 5:m7 4:m7 3:m7 2:m7 7:7 0:maj7 7:7' },
-                { id: 'birksWorks', name: "Birk's Works (Dizzy Gillespie)", chords: '0:m7 2:m7b5 0:m7 0:m7 5:m7 5:m7 0:m7 0:m7 8:7 7:7 0:m7 7:7' },
-                { id: 'turnaround4', name: 'Turnaround Blues (4c: I7–IV7–V7–I7)', chords: '0:7 5:7 7:7 0:7' }
+                { id: 'blues12', name: 'Blues 12 Compases Estándar (I7–IV7–V7)', key: 'A#', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 5:7 0:7 7:7' },
+                { id: 'blues12Quick', name: 'Blues 12 Compases (Quick Change)', key: 'F', chords: '0:7 5:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 5:7 0:7 7:7' },
+                { id: 'bluesMinor12', name: 'Blues Menor 12 Compases (Im7–IVm7–V7)', key: 'C', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 0:m7 0:m7 8:7 7:7 0:m7 7:7' },
+                { id: 'billiesBounce', name: "Billie's Bounce (Charlie Parker)", key: 'F', chords: '0:7 5:7 0:7 0:7 5:7 6:dim7 0:7 9:7 2:m7 7:7 0:7 7:7' },
+                { id: 'nowsTheTime', name: "Now's the Time (Charlie Parker)", key: 'F', chords: '0:7 5:7 0:7 0:7 5:7 5:7 0:7 9:7 2:m7 7:7 0:7 7:7' },
+                { id: 'tenorMadness', name: 'Tenor Madness (Sonny Rollins)', key: 'A#', chords: '0:7 5:7 0:7 0:7 5:7 6:dim7 0:7 0:7 2:m7 7:7 0:7 7:7' },
+                { id: 'cJamBlues', name: 'C Jam Blues (Duke Ellington)', key: 'C', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 2:m7 7:7 0:7 7:7' },
+                { id: 'blueMonk', name: 'Blue Monk (Thelonious Monk)', key: 'A#', chords: '0:7 5:7 0:7 0:7 5:7 6:dim7 0:7 0:7 7:7 5:7 0:7 7:7' },
+                { id: 'straightNoChaser', name: 'Straight, No Chaser (Thelonious Monk)', key: 'F', chords: '0:7 5:7 0:7 0:7 5:7 5:7 0:7 9:7 2:m7 7:7 0:7 7:7' },
+                { id: 'freddieFreeloader', name: 'Freddie Freeloader (Miles Davis)', key: 'A#', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 5:7 0:7 8:7' },
+                { id: 'allBlues', name: 'All Blues (Miles Davis)', key: 'G', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 8:7 0:7 0:7' },
+                { id: 'bagsGroove', name: "Bags' Groove (Milt Jackson)", key: 'F', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 2:m7 7:7 0:7 7:7' },
+                { id: 'equinox', name: 'Equinox (John Coltrane — Blues Menor)', key: 'C#', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 0:m7 0:m7 8:7 7:7 0:m7 0:m7' },
+                { id: 'mrPC', name: 'Mr. P.C. (John Coltrane — Blues Menor)', key: 'C', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 0:m7 0:m7 8:7 7:7 0:m7 7:7' },
+                { id: 'footprints', name: 'Footprints (Wayne Shorter)', key: 'C', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 0:m7 0:m7 6:m7b5 5:7 0:m7 0:m7' },
+                { id: 'stolenMoments', name: 'Stolen Moments (Oliver Nelson)', key: 'C', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 0:m7 0:m7 2:m7 3:m7 0:m7 7:7' },
+                { id: 'auPrivave', name: 'Au Privave (Charlie Parker)', key: 'F', chords: '0:7 2:m7 0:7 7:m7 5:7 5:m7 0:7 9:7 2:m7 7:7 0:7 7:7' },
+                { id: 'bluesForAlice', name: 'Blues for Alice (Bird Blues)', key: 'F', chords: '0:maj7 11:m7b5 9:m7 7:m7 5:7 5:m7 4:m7 3:m7 2:m7 7:7 0:maj7 7:7' },
+                { id: 'birksWorks', name: "Birk's Works (Dizzy Gillespie)", key: 'F', chords: '0:m7 2:m7b5 0:m7 0:m7 5:m7 5:m7 0:m7 0:m7 8:7 7:7 0:m7 7:7' },
+                { id: 'turnaround4', name: 'Turnaround Blues (4c: I7–IV7–V7–I7)', key: 'C', chords: '0:7 5:7 7:7 0:7' }
             ],
             swing: [
-                { id: 'autumnLeaves', name: 'Autumn Leaves (Sección A — 8c)', chords: '2:m7 7:7 0:maj7 5:maj7 11:m7b5 4:7 9:m7 9:m7' },
-                { id: 'flyMeToTheMoon', name: 'Fly Me to the Moon (Sección A — 8c)', chords: '9:m7 2:m7 7:7 0:maj7 5:maj7 11:m7b5 4:7 9:m7' },
-                { id: 'allTheThings', name: 'All the Things You Are (Sección A — 8c)', chords: '9:m7 2:m7 7:7 0:maj7 5:maj7 7:7 0:maj7 0:maj7' },
-                { id: 'takeATrain', name: 'Take the "A" Train (Sección A — 8c)', chords: '0:maj7 0:maj7 2:7 2:7 2:m7 7:7 0:maj7 7:7' },
-                { id: 'rhythmChanges', name: 'Rhythm Changes / I Got Rhythm (A — 8c)', chords: '0:maj7 9:m7 2:m7 7:7 4:m7 9:7 2:m7 7:7' },
-                { id: 'anotherYou', name: 'There Will Never Be Another You (8c)', chords: '0:maj7 0:maj7 11:m7b5 4:7 9:m7 9:m7 7:m7 0:7' },
-                { id: 'allOfMe', name: 'All of Me (Sección A — 8c)', chords: '0:maj7 0:maj7 4:7 4:7 9:7 9:7 2:m7 2:m7' },
-                { id: 'satinDoll', name: 'Satin Doll (Sección A — 8c)', chords: '2:m7 7:7 4:m7 9:7 9:m7 2:7 8:m7 1:7' },
-                { id: 'greenDolphin', name: 'On Green Dolphin Street (8c)', chords: '0:maj7 0:maj7 0:m7 0:m7 2:7 1:maj7 0:maj7 0:maj7' },
-                { id: 'stellaByStarlight', name: 'Stella by Starlight (8c)', chords: '11:m7b5 4:7 2:m7 7:7 5:m7 10:7 0:maj7 8:7' },
-                { id: 'softlyMorning', name: 'Softly, as in a Morning Sunrise (8c)', chords: '0:m7 2:m7b5 0:m7 2:m7b5 0:m7 2:m7b5 7:7 0:m7' },
-                { id: 'daysOfWine', name: 'Days of Wine and Roses (8c)', chords: '0:maj7 10:7 9:m7 2:7 2:m7 2:m7 5:m7 10:7' },
-                { id: 'justFriends', name: 'Just Friends (8c)', chords: '5:maj7 5:maj7 5:m7 10:7 0:maj7 0:maj7 10:m7 3:7' },
-                { id: 'cherokee', name: 'Cherokee (Sección A — 8c)', chords: '0:maj7 0:maj7 7:m7 0:7 5:maj7 5:maj7 5:m7 10:7' },
-                { id: 'fourMiles', name: 'Four (Miles Davis — 8c)', chords: '0:maj7 0:maj7 0:m7 5:7 2:m7 2:m7 5:m7 10:7' },
-                { id: 'ladyBird', name: 'Lady Bird (Tadd Dameron — 16c)', chords: '0:maj7 0:maj7 5:m7 10:7 0:maj7 0:maj7 10:m7 3:7 8:maj7 8:maj7 9:m7 2:7 2:m7 7:7 0:maj7 8:maj7' },
-                { id: 'sweetGeorgiaBrown', name: 'Sweet Georgia Brown (8c)', chords: '9:7 9:7 2:7 2:7 7:7 7:7 0:maj7 0:maj7' },
-                { id: 'honeysuckleRose', name: 'Honeysuckle Rose (8c)', chords: '2:m7 7:7 2:m7 7:7 2:m7 7:7 0:maj7 0:maj7' },
-                { id: 'beautifulLove', name: 'Beautiful Love (8c)', chords: '2:m7b5 7:7 0:m7 0:m7 5:m7 10:7 3:maj7 3:maj7' },
-                { id: 'howHighTheMoon', name: 'How High the Moon (8c)', chords: '0:maj7 0:maj7 0:m7 5:7 10:maj7 10:maj7 10:m7 3:7' }
+                { id: 'autumnLeaves', name: 'Autumn Leaves (Sección A — 8c)', key: 'G', chords: '2:m7 7:7 0:maj7 5:maj7 11:m7b5 4:7 9:m7 9:m7' },
+                { id: 'flyMeToTheMoon', name: 'Fly Me to the Moon (Sección A — 8c)', key: 'C', chords: '9:m7 2:m7 7:7 0:maj7 5:maj7 11:m7b5 4:7 9:m7' },
+                { id: 'allTheThings', name: 'All the Things You Are (Sección A — 8c)', key: 'G#', chords: '9:m7 2:m7 7:7 0:maj7 5:maj7 7:7 0:maj7 0:maj7' },
+                { id: 'takeATrain', name: 'Take the "A" Train (Sección A — 8c)', key: 'C', chords: '0:maj7 0:maj7 2:7 2:7 2:m7 7:7 0:maj7 7:7' },
+                { id: 'rhythmChanges', name: 'Rhythm Changes / I Got Rhythm (A — 8c)', key: 'A#', chords: '0:maj7 9:m7 2:m7 7:7 4:m7 9:7 2:m7 7:7' },
+                { id: 'anotherYou', name: 'There Will Never Be Another You (8c)', key: 'D#', chords: '0:maj7 0:maj7 11:m7b5 4:7 9:m7 9:m7 7:m7 0:7' },
+                { id: 'allOfMe', name: 'All of Me (Sección A — 8c)', key: 'C', chords: '0:maj7 0:maj7 4:7 4:7 9:7 9:7 2:m7 2:m7' },
+                { id: 'satinDoll', name: 'Satin Doll (Sección A — 8c)', key: 'C', chords: '2:m7 7:7 4:m7 9:7 9:m7 2:7 8:m7 1:7' },
+                { id: 'greenDolphin', name: 'On Green Dolphin Street (8c)', key: 'D#', chords: '0:maj7 0:maj7 0:m7 0:m7 2:7 1:maj7 0:maj7 0:maj7' },
+                { id: 'stellaByStarlight', name: 'Stella by Starlight (8c)', key: 'A#', chords: '11:m7b5 4:7 2:m7 7:7 5:m7 10:7 0:maj7 8:7' },
+                { id: 'softlyMorning', name: 'Softly, as in a Morning Sunrise (8c)', key: 'C', chords: '0:m7 2:m7b5 0:m7 2:m7b5 0:m7 2:m7b5 7:7 0:m7' },
+                { id: 'daysOfWine', name: 'Days of Wine and Roses (8c)', key: 'F', chords: '0:maj7 10:7 9:m7 2:7 2:m7 2:m7 5:m7 10:7' },
+                { id: 'justFriends', name: 'Just Friends (8c)', key: 'G', chords: '5:maj7 5:maj7 5:m7 10:7 0:maj7 0:maj7 10:m7 3:7' },
+                { id: 'cherokee', name: 'Cherokee (Sección A — 8c)', key: 'A#', chords: '0:maj7 0:maj7 7:m7 0:7 5:maj7 5:maj7 5:m7 10:7' },
+                { id: 'fourMiles', name: 'Four (Miles Davis — 8c)', key: 'D#', chords: '0:maj7 0:maj7 0:m7 5:7 2:m7 2:m7 5:m7 10:7' },
+                { id: 'ladyBird', name: 'Lady Bird (Tadd Dameron — 16c)', key: 'C', chords: '0:maj7 0:maj7 5:m7 10:7 0:maj7 0:maj7 10:m7 3:7 8:maj7 8:maj7 9:m7 2:7 2:m7 7:7 0:maj7 8:maj7' },
+                { id: 'sweetGeorgiaBrown', name: 'Sweet Georgia Brown (8c)', key: 'G#', chords: '9:7 9:7 2:7 2:7 7:7 7:7 0:maj7 0:maj7' },
+                { id: 'honeysuckleRose', name: 'Honeysuckle Rose (8c)', key: 'F', chords: '2:m7 7:7 2:m7 7:7 2:m7 7:7 0:maj7 0:maj7' },
+                { id: 'beautifulLove', name: 'Beautiful Love (8c)', key: 'D', chords: '2:m7b5 7:7 0:m7 0:m7 5:m7 10:7 3:maj7 3:maj7' },
+                { id: 'howHighTheMoon', name: 'How High the Moon (8c)', key: 'G', chords: '0:maj7 0:maj7 0:m7 5:7 10:maj7 10:maj7 10:m7 3:7' }
             ],
             bossa: [
-                { id: 'blueBossa', name: 'Blue Bossa (Forma completa — 16c)', chords: '0:m7 0:m7 5:m7 5:m7 2:m7b5 7:7 0:m7 0:m7 3:m7 8:7 1:maj7 1:maj7 2:m7b5 7:7 0:m7 7:7' },
-                { id: 'ipanema', name: 'The Girl from Ipanema (A — 8c)', chords: '0:maj7 0:maj7 2:7 2:7 2:m7 1:7 0:maj7 1:7' },
-                { id: 'blackOrpheus', name: 'Black Orpheus / Manhã de Carnaval (8c)', chords: '0:m7 2:m7b5 0:m7 2:m7b5 0:m7 5:m7 10:7 3:maj7' },
-                { id: 'wave', name: 'Wave (A.C. Jobim — 12c)', chords: '0:maj7 11:dim7 9:m7 2:7 5:maj7 5:m7 0:maj7 9:7 2:7 7:7 0:maj7 7:7' },
-                { id: 'corcovado', name: 'Corcovado / Quiet Nights (8c)', chords: '9:m7 8:dim7 7:m7 0:7 5:maj7 5:m7 4:m7 9:7' },
-                { id: 'desafinado', name: 'Desafinado (A.C. Jobim — 8c)', chords: '0:maj7 0:maj7 2:7 2:7 2:m7 7:7 4:m7 9:7' },
-                { id: 'howInsensitive', name: 'How Insensitive (Jobim — 8c)', chords: '0:m7 0:m7 11:dim7 11:dim7 10:m7 10:m7 8:maj7 8:maj7' },
-                { id: 'triste', name: 'Triste (A.C. Jobim — 8c)', chords: '0:maj7 0:maj7 10:maj7 10:maj7 0:maj7 2:m7 7:7 0:maj7' },
-                { id: 'meditation', name: 'Meditation (Jobim — 8c)', chords: '0:maj7 0:maj7 11:7 11:7 0:maj7 9:7 2:m7 7:7' },
-                { id: 'oneNoteSamba', name: 'One Note Samba (Jobim — 8c)', chords: '2:m7 1:7 0:m7 11:7 2:m7 1:7 0:maj7 0:maj7' },
-                { id: 'recordaMe', name: 'Recorda Me (Joe Henderson — 16c)', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 5:m7 10:7 3:maj7 3:m7 8:7 1:maj7 2:m7b5 7:7 0:m7 7:7' },
-                { id: 'songForMyFather', name: 'Song for My Father (Horace Silver — 16c)', chords: '0:m7 0:m7 10:7 10:7 8:7 7:7 0:m7 0:m7 10:7 10:7 8:7 7:7 0:m7 0:m7 10:7 0:m7' },
-                { id: 'stThomas', name: 'St. Thomas (Sonny Rollins — 16c)', chords: '0:maj7 4:m7 2:m7 7:7 0:maj7 4:m7 2:m7 7:7 4:m7 9:7 2:m7 7:7 0:maj7 5:maj7 2:m7 0:maj7' },
-                { id: 'ceora', name: 'Ceora (Lee Morgan — 8c)', chords: '0:maj7 2:m7 4:m7 5:maj7 5:m7 10:7 3:maj7 7:7' },
-                { id: 'watchWhatHappens', name: 'Watch What Happens (8c)', chords: '0:maj7 0:maj7 2:m7 7:7 2:m7 7:7 0:maj7 0:maj7' },
-                { id: 'summerSamba', name: 'Summer Samba / So Nice (8c)', chords: '0:maj7 0:maj7 2:7 2:7 2:m7 7:7 0:maj7 7:7' },
-                { id: 'chegaDeSaudade', name: 'Chega de Saudade (Jobim — 8c)', chords: '0:m7 2:7 2:m7b5 7:7 0:m7 5:m7 2:m7b5 7:7' },
-                { id: 'dindi', name: 'Dindi (Jobim — 8c)', chords: '0:maj7 10:maj7 0:maj7 10:maj7 0:maj7 9:m7 2:m7 7:7' },
-                { id: 'oBarquinho', name: 'Little Boat / O Barquinho (8c)', chords: '0:maj7 2:7 2:m7 7:7 0:maj7 9:m7 2:m7 7:7' },
-                { id: 'aguaDeBeber', name: 'Agua de Beber (Jobim — 8c)', chords: '0:m7 0:m7 2:m7b5 7:7 0:m7 5:m7 2:m7b5 7:7' }
+                { id: 'blueBossa', name: 'Blue Bossa (Forma completa — 16c)', key: 'C', chords: '0:m7 0:m7 5:m7 5:m7 2:m7b5 7:7 0:m7 0:m7 3:m7 8:7 1:maj7 1:maj7 2:m7b5 7:7 0:m7 7:7' },
+                { id: 'ipanema', name: 'The Girl from Ipanema (A — 8c)', key: 'F', chords: '0:maj7 0:maj7 2:7 2:7 2:m7 1:7 0:maj7 1:7' },
+                { id: 'blackOrpheus', name: 'Black Orpheus / Manhã de Carnaval (8c)', key: 'A', chords: '0:m7 2:m7b5 0:m7 2:m7b5 0:m7 5:m7 10:7 3:maj7' },
+                { id: 'wave', name: 'Wave (A.C. Jobim — 12c)', key: 'D', chords: '0:maj7 11:dim7 9:m7 2:7 5:maj7 5:m7 0:maj7 9:7 2:7 7:7 0:maj7 7:7' },
+                { id: 'corcovado', name: 'Corcovado / Quiet Nights (8c)', key: 'C', chords: '9:m7 8:dim7 7:m7 0:7 5:maj7 5:m7 4:m7 9:7' },
+                { id: 'desafinado', name: 'Desafinado (A.C. Jobim — 8c)', key: 'F', chords: '0:maj7 0:maj7 2:7 2:7 2:m7 7:7 4:m7 9:7' },
+                { id: 'howInsensitive', name: 'How Insensitive (Jobim — 8c)', key: 'D', chords: '0:m7 0:m7 11:dim7 11:dim7 10:m7 10:m7 8:maj7 8:maj7' },
+                { id: 'triste', name: 'Triste (A.C. Jobim — 8c)', key: 'A', chords: '0:maj7 0:maj7 10:maj7 10:maj7 0:maj7 2:m7 7:7 0:maj7' },
+                { id: 'meditation', name: 'Meditation (Jobim — 8c)', key: 'C', chords: '0:maj7 0:maj7 11:7 11:7 0:maj7 9:7 2:m7 7:7' },
+                { id: 'oneNoteSamba', name: 'One Note Samba (Jobim — 8c)', key: 'A#', chords: '2:m7 1:7 0:m7 11:7 2:m7 1:7 0:maj7 0:maj7' },
+                { id: 'recordaMe', name: 'Recorda Me (Joe Henderson — 16c)', key: 'A', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 5:m7 10:7 3:maj7 3:m7 8:7 1:maj7 2:m7b5 7:7 0:m7 7:7' },
+                { id: 'songForMyFather', name: 'Song for My Father (Horace Silver — 16c)', key: 'F', chords: '0:m7 0:m7 10:7 10:7 8:7 7:7 0:m7 0:m7 10:7 10:7 8:7 7:7 0:m7 0:m7 10:7 0:m7' },
+                { id: 'stThomas', name: 'St. Thomas (Sonny Rollins — 16c)', key: 'C', chords: '0:maj7 4:m7 2:m7 7:7 0:maj7 4:m7 2:m7 7:7 4:m7 9:7 2:m7 7:7 0:maj7 5:maj7 2:m7 0:maj7' },
+                { id: 'ceora', name: 'Ceora (Lee Morgan — 8c)', key: 'G#', chords: '0:maj7 2:m7 4:m7 5:maj7 5:m7 10:7 3:maj7 7:7' },
+                { id: 'watchWhatHappens', name: 'Watch What Happens (8c)', key: 'D#', chords: '0:maj7 0:maj7 2:m7 7:7 2:m7 7:7 0:maj7 0:maj7' },
+                { id: 'summerSamba', name: 'Summer Samba / So Nice (8c)', key: 'F', chords: '0:maj7 0:maj7 2:7 2:7 2:m7 7:7 0:maj7 7:7' },
+                { id: 'chegaDeSaudade', name: 'Chega de Saudade (Jobim — 8c)', key: 'D', chords: '0:m7 2:7 2:m7b5 7:7 0:m7 5:m7 2:m7b5 7:7' },
+                { id: 'dindi', name: 'Dindi (Jobim — 8c)', key: 'D#', chords: '0:maj7 10:maj7 0:maj7 10:maj7 0:maj7 9:m7 2:m7 7:7' },
+                { id: 'oBarquinho', name: 'Little Boat / O Barquinho (8c)', key: 'A#', chords: '0:maj7 2:7 2:m7 7:7 0:maj7 9:m7 2:m7 7:7' },
+                { id: 'aguaDeBeber', name: 'Agua de Beber (Jobim — 8c)', key: 'A', chords: '0:m7 0:m7 2:m7b5 7:7 0:m7 5:m7 2:m7b5 7:7' }
             ],
             modal: [
-                { id: 'soWhat', name: 'So What (Miles Davis — 16c)', chords: '0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 1:m7 1:m7 1:m7 1:m7 0:m7 0:m7 0:m7 0:m7' },
-                { id: 'impressions', name: 'Impressions (John Coltrane — 8c)', chords: '0:m7 0:m7 0:m7 0:m7 1:m7 1:m7 1:m7 1:m7' },
-                { id: 'cantaloupe', name: 'Cantaloupe Island (Herbie Hancock — 16c)', chords: '0:m7 0:m7 0:m7 0:m7 8:7 8:7 8:7 8:7 2:m7 2:m7 2:m7 2:m7 0:m7 0:m7 0:m7 0:m7' },
-                { id: 'maidenVoyage', name: 'Maiden Voyage (Herbie Hancock — 16c)', chords: '0:7 0:7 0:7 0:7 3:7 3:7 3:7 3:7 1:7 1:7 1:7 1:7 10:7 10:7 0:7 0:7' },
-                { id: 'watermelonMan', name: 'Watermelon Man (Herbie Hancock — 16c)', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 5:7 7:7 5:7 7:7 5:7 0:7 0:7' },
-                { id: 'chameleon', name: 'Chameleon (Herbie Hancock — 8c)', chords: '0:m7 5:7 0:m7 5:7 0:m7 5:7 0:m7 5:7' },
-                { id: 'littleSunflower', name: 'Little Sunflower (Freddie Hubbard — 16c)', chords: '0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 1:maj7 1:maj7 1:maj7 1:maj7 0:maj7 0:maj7 0:m7 0:m7' },
-                { id: 'milestones', name: 'Milestones (Miles Davis — 8c)', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 5:m7 5:m7' },
-                { id: 'takeFive', name: 'Take Five (Paul Desmond — 8c)', chords: '0:m7 7:m7 0:m7 7:m7 0:m7 7:m7 0:m7 7:m7' },
-                { id: 'blueInGreen', name: 'Blue in Green (Miles Davis — 8c)', chords: '10:maj7 9:7 2:m7 7:7 0:m7 5:7 10:maj7 9:7' },
-                { id: 'passionDance', name: 'Passion Dance (McCoy Tyner — 8c)', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7' },
-                { id: 'mercyMercy', name: 'Mercy, Mercy, Mercy (Joe Zawinul — 8c)', chords: '0:7 5:7 0:7 5:7 0:7 7:7 5:7 0:7' },
-                { id: 'theChicken', name: 'The Chicken (Jaco Pastorius — 16c)', chords: '0:7 0:7 0:7 0:7 5:7 5:7 5:7 5:7 2:7 2:7 7:7 7:7 0:7 0:7 0:7 0:7' },
-                { id: 'coldDuckTime', name: 'Cold Duck Time (Eddie Harris — 8c)', chords: '0:7 10:7 0:7 10:7 5:7 3:7 0:7 7:7' },
-                { id: 'redClay', name: 'Red Clay (Freddie Hubbard — 8c)', chords: '0:m7 10:m7 8:7 7:7 0:m7 10:m7 8:7 7:7' },
-                { id: 'killerJoe', name: 'Killer Joe (Benny Golson — 8c)', chords: '0:7 10:7 0:7 10:7 0:7 10:7 0:7 10:7' },
-                { id: 'moanin', name: "Moanin' (Bobby Timmons — 8c)", chords: '0:m7 8:7 7:7 0:m7 5:m7 10:7 3:maj7 7:7' },
-                { id: 'workSong', name: 'Work Song (Nat Adderley — 16c)', chords: '0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 7:7 7:7 0:m7 0:m7 5:m7 5:m7 8:7 7:7 0:m7 0:m7' },
-                { id: 'sugar', name: 'Sugar (Stanley Turrentine — 16c)', chords: '0:m7 0:m7 2:m7b5 7:7 0:m7 0:m7 2:m7b5 7:7 5:m7 5:m7 0:m7 0:m7 8:7 7:7 0:m7 7:7' },
-                { id: 'nardis', name: 'Nardis (Miles Davis — 8c)', chords: '0:m7 1:maj7 7:7 0:maj7 5:m7 6:maj7 0:m7 0:m7' }
+                { id: 'soWhat', name: 'So What (Miles Davis — 16c)', key: 'D', chords: '0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 1:m7 1:m7 1:m7 1:m7 0:m7 0:m7 0:m7 0:m7' },
+                { id: 'impressions', name: 'Impressions (John Coltrane — 8c)', key: 'D', chords: '0:m7 0:m7 0:m7 0:m7 1:m7 1:m7 1:m7 1:m7' },
+                { id: 'cantaloupe', name: 'Cantaloupe Island (Herbie Hancock — 16c)', key: 'F', chords: '0:m7 0:m7 0:m7 0:m7 8:7 8:7 8:7 8:7 2:m7 2:m7 2:m7 2:m7 0:m7 0:m7 0:m7 0:m7' },
+                { id: 'maidenVoyage', name: 'Maiden Voyage (Herbie Hancock — 16c)', key: 'D', chords: '0:7 0:7 0:7 0:7 3:7 3:7 3:7 3:7 1:7 1:7 1:7 1:7 10:7 10:7 0:7 0:7' },
+                { id: 'watermelonMan', name: 'Watermelon Man (Herbie Hancock — 16c)', key: 'F', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7 7:7 5:7 7:7 5:7 7:7 5:7 0:7 0:7' },
+                { id: 'chameleon', name: 'Chameleon (Herbie Hancock — 8c)', key: 'A#', chords: '0:m7 5:7 0:m7 5:7 0:m7 5:7 0:m7 5:7' },
+                { id: 'littleSunflower', name: 'Little Sunflower (Freddie Hubbard — 16c)', key: 'D', chords: '0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 1:maj7 1:maj7 1:maj7 1:maj7 0:maj7 0:maj7 0:m7 0:m7' },
+                { id: 'milestones', name: 'Milestones (Miles Davis — 8c)', key: 'G', chords: '0:m7 0:m7 0:m7 0:m7 5:m7 5:m7 5:m7 5:m7' },
+                { id: 'takeFive', name: 'Take Five (Paul Desmond — 8c)', key: 'D#', chords: '0:m7 7:m7 0:m7 7:m7 0:m7 7:m7 0:m7 7:m7' },
+                { id: 'blueInGreen', name: 'Blue in Green (Miles Davis — 8c)', key: 'D', chords: '10:maj7 9:7 2:m7 7:7 0:m7 5:7 10:maj7 9:7' },
+                { id: 'passionDance', name: 'Passion Dance (McCoy Tyner — 8c)', key: 'F', chords: '0:7 0:7 0:7 0:7 5:7 5:7 0:7 0:7' },
+                { id: 'mercyMercy', name: 'Mercy, Mercy, Mercy (Joe Zawinul — 8c)', key: 'A#', chords: '0:7 5:7 0:7 5:7 0:7 7:7 5:7 0:7' },
+                { id: 'theChicken', name: 'The Chicken (Jaco Pastorius — 16c)', key: 'A#', chords: '0:7 0:7 0:7 0:7 5:7 5:7 5:7 5:7 2:7 2:7 7:7 7:7 0:7 0:7 0:7 0:7' },
+                { id: 'coldDuckTime', name: 'Cold Duck Time (Eddie Harris — 8c)', key: 'F', chords: '0:7 10:7 0:7 10:7 5:7 3:7 0:7 7:7' },
+                { id: 'redClay', name: 'Red Clay (Freddie Hubbard — 8c)', key: 'C#', chords: '0:m7 10:m7 8:7 7:7 0:m7 10:m7 8:7 7:7' },
+                { id: 'killerJoe', name: 'Killer Joe (Benny Golson — 8c)', key: 'C', chords: '0:7 10:7 0:7 10:7 0:7 10:7 0:7 10:7' },
+                { id: 'moanin', name: "Moanin' (Bobby Timmons — 8c)", key: 'F', chords: '0:m7 8:7 7:7 0:m7 5:m7 10:7 3:maj7 7:7' },
+                { id: 'workSong', name: 'Work Song (Nat Adderley — 16c)', key: 'F', chords: '0:m7 0:m7 0:m7 0:m7 0:m7 0:m7 7:7 7:7 0:m7 0:m7 5:m7 5:m7 8:7 7:7 0:m7 0:m7' },
+                { id: 'sugar', name: 'Sugar (Stanley Turrentine — 16c)', key: 'C', chords: '0:m7 0:m7 2:m7b5 7:7 0:m7 0:m7 2:m7b5 7:7 5:m7 5:m7 0:m7 0:m7 8:7 7:7 0:m7 7:7' },
+                { id: 'nardis', name: 'Nardis (Miles Davis — 8c)', key: 'E', chords: '0:m7 1:maj7 7:7 0:maj7 5:m7 6:maj7 0:m7 0:m7' }
             ],
             bebop: [
-                { id: 'tuneUp', name: 'Tune Up (Miles Davis — 16c)', chords: '2:m7 7:7 0:maj7 0:maj7 0:m7 5:7 10:maj7 10:maj7 10:m7 3:7 8:maj7 8:maj7 2:m7 7:7 0:maj7 7:7' },
-                { id: 'solar', name: 'Solar (Miles Davis — 12c)', chords: '0:m7 0:m7 7:m7 0:7 5:maj7 5:maj7 5:m7 10:7 3:maj7 2:m7b5 7:7 0:m7' },
-                { id: 'misty', name: 'Misty (Erroll Garner — Balada 8c)', chords: '0:maj7 7:m7 0:7 5:maj7 5:m7 10:7 0:maj7 7:7' },
-                { id: 'bodyAndSoul', name: 'Body and Soul (Balada — 8c)', chords: '2:m7 7:7 0:maj7 5:7 4:m7 3:dim7 2:m7 7:7' },
-                { id: 'confirmation', name: 'Confirmation (Charlie Parker — 8c)', chords: '0:maj7 11:m7b5 9:m7 7:m7 5:7 2:7 2:m7 7:7' },
-                { id: 'donnaLee', name: 'Donna Lee (Charlie Parker — 8c)', chords: '0:maj7 9:7 2:7 2:7 2:m7 7:7 0:maj7 7:7' },
-                { id: 'ornithology', name: 'Ornithology (Charlie Parker — 8c)', chords: '0:maj7 0:maj7 0:m7 5:7 10:maj7 10:maj7 10:m7 3:7' },
-                { id: 'scrapple', name: 'Scrapple from the Apple (8c)', chords: '2:m7 7:7 2:m7 7:7 0:maj7 5:maj7 2:m7 7:7' },
-                { id: 'joySpring', name: 'Joy Spring (Clifford Brown — 8c)', chords: '0:maj7 2:m7 7:7 0:maj7 5:m7 10:7 3:maj7 7:7' },
-                { id: 'oleo', name: 'Oleo (Sonny Rollins — 8c)', chords: '0:maj7 9:7 2:m7 7:7 4:m7 9:7 2:m7 7:7' },
-                { id: 'airegin', name: 'Airegin (Sonny Rollins — 8c)', chords: '0:m7 0:m7 0:7 0:7 5:m7 5:m7 5:7 5:7' },
-                { id: 'doxy', name: 'Doxy (Sonny Rollins — 16c)', chords: '0:7 9:7 2:7 7:7 0:7 0:7 5:7 6:dim7 0:7 9:7 2:7 7:7 0:7 5:7 0:7 7:7' },
-                { id: 'giantSteps', name: 'Giant Steps (John Coltrane — 8c)', chords: '0:maj7 8:maj7 4:maj7 0:maj7 2:m7 7:7 0:maj7 8:maj7' },
-                { id: 'momentsNotice', name: "Moment's Notice (Coltrane — 8c)", chords: '2:m7 7:7 3:m7 8:7 1:maj7 5:m7 10:7 0:maj7' },
-                { id: 'naima', name: 'Naima (John Coltrane — Balada 8c)', chords: '10:m7 8:m7 0:maj7 1:maj7 10:m7 8:m7 0:maj7 0:maj7' },
-                { id: 'roundMidnight', name: "'Round Midnight (Monk — Balada 8c)", chords: '0:m7 9:m7b5 8:m7 1:7 2:m7b5 7:7 0:m7 7:7' },
-                { id: 'myFunnyValentine', name: 'My Funny Valentine (Balada — 8c)', chords: '0:m7 0:m7 5:m7 5:m7 8:maj7 2:m7b5 7:7 0:m7' },
-                { id: 'sentimentalMood', name: 'In a Sentimental Mood (Balada — 8c)', chords: '0:m7 0:m7 5:m7 5:m7 10:7 3:maj7 2:m7b5 7:7' },
-                { id: 'georgiaOnMyMind', name: 'Georgia on My Mind (Balada — 8c)', chords: '0:maj7 4:7 9:m7 5:m7 0:maj7 9:7 2:m7 7:7' },
-                { id: 'lullabyOfBirdland', name: 'Lullaby of Birdland (8c)', chords: '0:m7 2:m7b5 7:7 0:m7 8:maj7 2:m7b5 7:7 0:m7' }
+                { id: 'tuneUp', name: 'Tune Up (Miles Davis — 16c)', key: 'D', chords: '2:m7 7:7 0:maj7 0:maj7 0:m7 5:7 10:maj7 10:maj7 10:m7 3:7 8:maj7 8:maj7 2:m7 7:7 0:maj7 7:7' },
+                { id: 'solar', name: 'Solar (Miles Davis — 12c)', key: 'C', chords: '0:m7 0:m7 7:m7 0:7 5:maj7 5:maj7 5:m7 10:7 3:maj7 2:m7b5 7:7 0:m7' },
+                { id: 'misty', name: 'Misty (Erroll Garner — Balada 8c)', key: 'D#', chords: '0:maj7 7:m7 0:7 5:maj7 5:m7 10:7 0:maj7 7:7' },
+                { id: 'bodyAndSoul', name: 'Body and Soul (Balada — 8c)', key: 'C#', chords: '2:m7 7:7 0:maj7 5:7 4:m7 3:dim7 2:m7 7:7' },
+                { id: 'confirmation', name: 'Confirmation (Charlie Parker — 8c)', key: 'F', chords: '0:maj7 11:m7b5 9:m7 7:m7 5:7 2:7 2:m7 7:7' },
+                { id: 'donnaLee', name: 'Donna Lee (Charlie Parker — 8c)', key: 'G#', chords: '0:maj7 9:7 2:7 2:7 2:m7 7:7 0:maj7 7:7' },
+                { id: 'ornithology', name: 'Ornithology (Charlie Parker — 8c)', key: 'G', chords: '0:maj7 0:maj7 0:m7 5:7 10:maj7 10:maj7 10:m7 3:7' },
+                { id: 'scrapple', name: 'Scrapple from the Apple (8c)', key: 'F', chords: '2:m7 7:7 2:m7 7:7 0:maj7 5:maj7 2:m7 7:7' },
+                { id: 'joySpring', name: 'Joy Spring (Clifford Brown — 8c)', key: 'F', chords: '0:maj7 2:m7 7:7 0:maj7 5:m7 10:7 3:maj7 7:7' },
+                { id: 'oleo', name: 'Oleo (Sonny Rollins — 8c)', key: 'A#', chords: '0:maj7 9:7 2:m7 7:7 4:m7 9:7 2:m7 7:7' },
+                { id: 'airegin', name: 'Airegin (Sonny Rollins — 8c)', key: 'F', chords: '0:m7 0:m7 0:7 0:7 5:m7 5:m7 5:7 5:7' },
+                { id: 'doxy', name: 'Doxy (Sonny Rollins — 16c)', key: 'A#', chords: '0:7 9:7 2:7 7:7 0:7 0:7 5:7 6:dim7 0:7 9:7 2:7 7:7 0:7 5:7 0:7 7:7' },
+                { id: 'giantSteps', name: 'Giant Steps (John Coltrane — 8c)', key: 'B', chords: '0:maj7 8:maj7 4:maj7 0:maj7 2:m7 7:7 0:maj7 8:maj7' },
+                { id: 'momentsNotice', name: "Moment's Notice (Coltrane — 8c)", key: 'D#', chords: '2:m7 7:7 3:m7 8:7 1:maj7 5:m7 10:7 0:maj7' },
+                { id: 'naima', name: 'Naima (John Coltrane — Balada 8c)', key: 'G#', chords: '10:m7 8:m7 0:maj7 1:maj7 10:m7 8:m7 0:maj7 0:maj7' },
+                { id: 'roundMidnight', name: "'Round Midnight (Monk — Balada 8c)", key: 'D#', chords: '0:m7 9:m7b5 8:m7 1:7 2:m7b5 7:7 0:m7 7:7' },
+                { id: 'myFunnyValentine', name: 'My Funny Valentine (Balada — 8c)', key: 'C', chords: '0:m7 0:m7 5:m7 5:m7 8:maj7 2:m7b5 7:7 0:m7' },
+                { id: 'sentimentalMood', name: 'In a Sentimental Mood (Balada — 8c)', key: 'D', chords: '0:m7 0:m7 5:m7 5:m7 10:7 3:maj7 2:m7b5 7:7' },
+                { id: 'georgiaOnMyMind', name: 'Georgia on My Mind (Balada — 8c)', key: 'F', chords: '0:maj7 4:7 9:m7 5:m7 0:maj7 9:7 2:m7 7:7' },
+                { id: 'lullabyOfBirdland', name: 'Lullaby of Birdland (8c)', key: 'F', chords: '0:m7 2:m7b5 7:7 0:m7 8:maj7 2:m7b5 7:7 0:m7' }
             ]
         }
     },
@@ -208,11 +208,13 @@ const App = {
     elements: {},
 
     init: function () {
+        this.initSplashScreen();
         this.cacheElements();
         this.loadFavoritesFromStorage();
         this.bindEvents();
         this.updateRootNoteSelector('C');
         this.populateStandardsForStyle('blues');
+        this.updateProgressionKeySelector('original');
         this.generateIntervalsUI();
         this.generateChromaticNotesUI();
         this.setCustomScaleMode('formula');
@@ -220,6 +222,33 @@ const App = {
         this.focusWorkflowSection('resolutions');
         this.updateUI();
         this.renderFavoritesUI();
+    },
+
+    initSplashScreen: function () {
+        const splash = document.getElementById('splash-screen');
+        if (!splash) {
+            document.body.classList.remove('splash-active');
+            return;
+        }
+
+        let dismissed = false;
+        const dismissSplash = () => {
+            if (dismissed) return;
+            dismissed = true;
+            splash.classList.add('splash-fade-out');
+            document.body.classList.remove('splash-active');
+            setTimeout(() => {
+                splash.remove();
+            }, 780);
+        };
+
+        // Duración total ~5.2 segundos (4.8s de presentación + transición suave)
+        const timerId = setTimeout(dismissSplash, 4800);
+
+        splash.addEventListener('click', () => {
+            clearTimeout(timerId);
+            dismissSplash();
+        });
     },
 
     cacheElements: function () {
@@ -267,6 +296,7 @@ const App = {
             sequenceTabContainer: document.getElementById('sequence-tab-container'),
             progressionStyleSelect: document.getElementById('progressionStyleSelect'),
             progressionSelect: document.getElementById('progressionSelect'),
+            progressionKeySelect: document.getElementById('progressionKeySelect'),
             progressionDensity: document.getElementById('progressionDensity'),
             progressionOctaveButtons: document.getElementById('progression-octave-buttons'),
             progressionDeleteModeButtons: document.getElementById('progression-delete-mode-buttons'),
@@ -426,11 +456,18 @@ const App = {
 
         el.progressionStyleSelect.addEventListener('change', () => {
             this.populateStandardsForStyle(el.progressionStyleSelect.value);
+            this.updateProgressionKeySelector(el.progressionKeySelect.value || 'original');
             if (this.state.progressionBars.length > 0) {
                 this.generateProgression();
             }
         });
         el.progressionSelect.addEventListener('change', () => {
+            this.updateProgressionKeySelector(el.progressionKeySelect.value || 'original');
+            if (this.state.progressionBars.length > 0) {
+                this.generateProgression();
+            }
+        });
+        el.progressionKeySelect.addEventListener('change', () => {
             if (this.state.progressionBars.length > 0) {
                 this.generateProgression();
             }
@@ -678,11 +715,14 @@ const App = {
 
     toggleEnharmonicMode: function () {
         const currentRoot = this.elements.rootNoteSelector.value;
+        const currentProgKey = this.elements.progressionKeySelect ? this.elements.progressionKeySelect.value : 'original';
         this.state.isFlatMode = !this.state.isFlatMode;
         this.elements.enharmonicToggleButton.textContent = this.state.isFlatMode
             ? 'Mostrar Sostenidos (#)'
             : 'Mostrar Bemoles (b)';
         this.updateRootNoteSelector(currentRoot);
+        this.populateStandardsForStyle(this.elements.progressionStyleSelect?.value || 'blues', this.elements.progressionSelect?.value);
+        this.updateProgressionKeySelector(currentProgKey);
         this.generateChromaticNotesUI();
         this.updateUI();
     },
@@ -827,22 +867,27 @@ const App = {
             const isLastBeforeTarget = targetNextInterval && result.length === numNotes - 1;
             const targetSemi = isLastBeforeTarget ? (this.data.intervalSemitones[targetNextInterval] ?? 0) : null;
 
-            // Ordenar candidatos por cercanía melódica (1-4 semitonos preferidos)
-            const scored = pool.map((iv, idx) => {
+            // Evitar repetir la misma nota (en semitonos) que el inicio de la resolución en la última nota aleatoria
+            let filteredPool = pool;
+            if (isLastBeforeTarget && targetSemi !== null) {
+                const nonMatching = pool.filter(iv => (this.data.intervalSemitones[iv] ?? -1) !== targetSemi);
+                if (nonMatching.length > 0) filteredPool = nonMatching;
+            }
+
+            const scored = filteredPool.map((iv) => {
                 const semi = this.data.intervalSemitones[iv] ?? 0;
                 const distFromLast = Math.abs(semi - lastSemi);
                 const distToTarget = targetSemi !== null ? Math.abs(semi - targetSemi) : 0;
-                // Evitar saltos grandes; penalizar distancia 0
-                const score = (distFromLast === 0 ? 12 : distFromLast) + distToTarget * 1.3;
-                return { iv, idx, score };
+                const score = (distFromLast === 0 ? 15 : distFromLast) + (targetSemi !== null && distToTarget === 0 ? 15 : distToTarget * 1.3);
+                return { iv, score };
             });
 
             scored.sort((a, b) => a.score - b.score);
-            // Elegir aleatoriamente entre los 2 candidatos más cercanos para variedad con conexión melódica
             const topK = scored.slice(0, Math.min(2, scored.length));
             const chosen = topK[Math.floor(Math.random() * topK.length)];
             result.push(chosen.iv);
-            pool.splice(chosen.idx, 1);
+            const removeIdx = pool.indexOf(chosen.iv);
+            if (removeIdx !== -1) pool.splice(removeIdx, 1);
         }
 
         return result.map(interval => ({ interval, isRest: false }));
@@ -1453,9 +1498,9 @@ const App = {
         const maxBarsInAnySystem = Math.min(barsPerSystem, bars.length);
         const totalWidth = 32 + clefExtraWidth + maxBarsInAnySystem * baseBarWidth;
 
-        const systemTopPad = hasChordHeader ? 58 : 44;
-        const systemHeight = (labelMode === 'none' ? 156 : 178) + (hasChordHeader ? 20 : 0);
-        const totalHeight = systems.length * systemHeight + 24;
+        const systemTopPad = hasChordHeader ? 52 : 34;
+        const systemHeight = (labelMode === 'none' ? 168 : 192) + (hasChordHeader ? 26 : 0);
+        const totalHeight = systems.length * systemHeight + 28;
 
         const renderer = new VF.Renderer(container, VF.Renderer.Backends.SVG);
         renderer.resize(totalWidth, totalHeight);
@@ -1492,7 +1537,15 @@ const App = {
 
                 const accidentalState = {};
                 const barChordSymbol = barItems[0]?.note?.chordSymbol || (isFirstOverall ? options.chordSymbol : null);
-                let chordPlaced = false;
+
+                // Dibujar el cifrado de acorde en una banda fija superior (sysY - 12) para evitar CUALQUIER solapamiento con notas agudas
+                if (barChordSymbol) {
+                    context.save();
+                    context.setFont('Inter', 14, 'bold');
+                    context.setFillStyle('#0F172A');
+                    context.fillText(barChordSymbol, stave.getNoteStartX(), sysY - 12);
+                    context.restore();
+                }
 
                 // Construir exactamente unitsPerBar slots (notas o silencios)
                 const slots = [];
@@ -1563,14 +1616,6 @@ const App = {
                             staveNote.addModifier(ann, 0);
                         }
 
-                        if (!chordPlaced && barChordSymbol) {
-                            const chordAnn = new VF.Annotation(barChordSymbol)
-                                .setFont('Inter', 13, 'bold')
-                                .setVerticalJustification(VF.Annotation.VerticalJustify.TOP);
-                            staveNote.addModifier(chordAnn, 0);
-                            chordPlaced = true;
-                        }
-
                         barTickables.push(staveNote);
                         indexedVfNotes.push({ vfNote: staveNote, globalIdx });
 
@@ -1596,14 +1641,6 @@ const App = {
                                 keys: ['b/4'],
                                 duration: restObj.dur
                             });
-
-                            if (!chordPlaced && barChordSymbol) {
-                                const chordAnn = new VF.Annotation(barChordSymbol)
-                                    .setFont('Inter', 13, 'bold')
-                                    .setVerticalJustification(VF.Annotation.VerticalJustify.TOP);
-                                restNote.addModifier(chordAnn, 0);
-                                chordPlaced = true;
-                            }
 
                             barTickables.push(restNote);
                             if (isTriplet && restObj.isTriplet) {
@@ -1894,7 +1931,7 @@ const App = {
     // =========================================================================
     // PROGRESIÓN ARMÓNICA: 5 ESTILOS × 20 STANDARDS ESENCIALES
     // =========================================================================
-    populateStandardsForStyle: function (styleKey) {
+    populateStandardsForStyle: function (styleKey, preserveId = null) {
         const list = this.data.standardsByStyle[styleKey] || this.data.standardsByStyle.blues;
         const select = this.elements.progressionSelect;
         if (!select) return;
@@ -1902,9 +1939,44 @@ const App = {
         list.forEach(item => {
             const opt = document.createElement('option');
             opt.value = item.id;
-            opt.textContent = item.name;
+            const origKeyDisplay = this.getDisplayNoteName(item.key || 'C');
+            opt.textContent = `${item.name} [${origKeyDisplay}]`;
             select.appendChild(opt);
         });
+        if (preserveId && list.some(s => s.id === preserveId)) {
+            select.value = preserveId;
+        }
+    },
+
+    updateProgressionKeySelector: function (selectedVal = 'original') {
+        const select = this.elements.progressionKeySelect;
+        if (!select) return;
+        const standard = this.getSelectedStandard();
+        const origKeyDisplay = this.getDisplayNoteName(standard?.key || 'C');
+
+        select.innerHTML = '';
+        const origOpt = document.createElement('option');
+        origOpt.value = 'original';
+        origOpt.textContent = `Original (${origKeyDisplay})`;
+        select.appendChild(origOpt);
+
+        this.data.chromaticNotesCanonical.forEach(canonical => {
+            const opt = document.createElement('option');
+            opt.value = canonical;
+            opt.textContent = this.getDisplayNoteName(canonical);
+            select.appendChild(opt);
+        });
+
+        select.value = selectedVal || 'original';
+    },
+
+    getActiveProgressionRootCanonical: function () {
+        const standard = this.getSelectedStandard();
+        const keySel = this.elements.progressionKeySelect ? this.elements.progressionKeySelect.value : 'original';
+        if (keySel && keySel !== 'original') {
+            return keySel;
+        }
+        return standard?.key || 'C';
     },
 
     parseProgressionChords: function (chordsStr) {
@@ -1927,7 +1999,8 @@ const App = {
         const targetNotesPerBar = parseInt(this.elements.progressionDensity.value, 10) || 6;
         const template = this.parseProgressionChords(standard.chords);
 
-        const baseRootCanonical = this.elements.rootNoteSelector.value || 'C';
+        // Usar tonalidad original del standard (o la elegida en el selector de tono de la progresión)
+        const baseRootCanonical = this.getActiveProgressionRootCanonical();
         const baseRootIndex = this.data.chromaticNotesCanonical.indexOf(baseRootCanonical);
         const baseOct = this.state.progressionOctave || 3;
         this.syncProgressionOctaveButtons();
@@ -1971,43 +2044,57 @@ const App = {
 
             const approachCount = Math.max(0, targetNotesPerBar - chosenRes.formula.length);
             const approachNotes = [];
-            const resStartInfo = this.buildNoteInfo(chosenRes.formula[0], 'resolution', barOct, barRootCanonical);
-
-            for (let i = 0; i < approachCount; i++) {
-                const candidates = scalePool.map(iv => this.buildNoteInfo(iv, 'random', barOct, barRootCanonical));
-                let anchorMidi;
-                if (i === 0 && prevBarEndMidi !== null) {
-                    // Enlace directo desde la última nota del compás anterior hacia la nota más cercana del nuevo acorde
-                    anchorMidi = prevBarEndMidi;
-                } else if (approachNotes.length > 0) {
-                    anchorMidi = approachNotes[approachNotes.length - 1].midi;
-                } else {
-                    anchorMidi = resStartInfo.midi;
-                }
-
-                const isLastApproach = i === approachCount - 1;
-                candidates.sort((a, b) => {
-                    const dA = Math.abs(a.midi - anchorMidi);
-                    const dB = Math.abs(b.midi - anchorMidi);
-                    const toResA = isLastApproach ? Math.abs(a.midi - resStartInfo.midi) : 0;
-                    const toResB = isLastApproach ? Math.abs(b.midi - resStartInfo.midi) : 0;
-                    const penA = (dA === 0 ? 10 : dA) + toResA * 1.25;
-                    const penB = (dB === 0 ? 10 : dB) + toResB * 1.25;
-                    return penA - penB;
-                });
-
-                // En el primer enlace del compás tomar la nota más cercana; en notas internas variar entre las 2 más cercanas
-                const pickRange = (i === 0 && prevBarEndMidi !== null) ? 1 : Math.min(2, candidates.length);
-                const chosen = candidates[Math.floor(Math.random() * pickRange)];
-                chosen.isRest = false;
-                approachNotes.push(chosen);
-            }
-
             const resNotes = chosenRes.formula.map(iv => {
                 const n = this.buildNoteInfo(iv, 'resolution', barOct, barRootCanonical);
                 n.isRest = false;
                 return n;
             });
+            const resStartMidi = resNotes[0].midi;
+            const resMidiSet = new Set(resNotes.map(n => n.midi));
+
+            for (let i = 0; i < approachCount; i++) {
+                let candidates = scalePool.map(iv => this.buildNoteInfo(iv, 'random', barOct, barRootCanonical));
+                const prevMidi = approachNotes.length > 0
+                    ? approachNotes[approachNotes.length - 1].midi
+                    : prevBarEndMidi;
+                const anchorMidi = prevMidi !== null ? prevMidi : resStartMidi;
+                const isLastApproach = i === approachCount - 1;
+
+                // Evitar repetir la nota anterior inmediata
+                if (prevMidi !== null) {
+                    const noRepeatPrev = candidates.filter(c => c.midi !== prevMidi);
+                    if (noRepeatPrev.length > 0) candidates = noRepeatPrev;
+                }
+
+                // Evitar repetir la primera nota de la resolución justo antes de entrar a ella
+                if (isLastApproach) {
+                    const noRepeatResStart = candidates.filter(c => c.midi !== resStartMidi);
+                    if (noRepeatResStart.length > 0) candidates = noRepeatResStart;
+                }
+
+                // Preferir notas que aún no estén en la resolución ni repetidas en la frase aleatoria
+                const usedApproachMidis = new Set(approachNotes.map(n => n.midi));
+                const freshCandidates = candidates.filter(c => !resMidiSet.has(c.midi) && !usedApproachMidis.has(c.midi));
+                if (freshCandidates.length > 0) {
+                    candidates = freshCandidates;
+                } else {
+                    const noApproachDup = candidates.filter(c => !usedApproachMidis.has(c.midi));
+                    if (noApproachDup.length > 0) candidates = noApproachDup;
+                }
+
+                candidates.sort((a, b) => {
+                    const dA = Math.abs(a.midi - anchorMidi);
+                    const dB = Math.abs(b.midi - anchorMidi);
+                    const toResA = isLastApproach ? Math.abs(a.midi - resStartMidi) : 0;
+                    const toResB = isLastApproach ? Math.abs(b.midi - resStartMidi) : 0;
+                    return (dA + toResA * 1.25) - (dB + toResB * 1.25);
+                });
+
+                const pickRange = (i === 0 && prevBarEndMidi !== null) ? 1 : Math.min(2, candidates.length);
+                const chosen = candidates[Math.floor(Math.random() * pickRange)];
+                chosen.isRest = false;
+                approachNotes.push(chosen);
+            }
 
             const notes = [...approachNotes, ...resNotes];
             if (notes.length > 0) {
@@ -2673,7 +2760,7 @@ const App = {
 
         const standard = this.getSelectedStandard();
         const styleLabel = this.elements.progressionStyleSelect.selectedOptions[0]?.textContent || '';
-        const rootLabel = this.elements.rootNoteSelector.selectedOptions[0]?.textContent || 'C';
+        const rootLabel = this.getDisplayNoteName(this.getActiveProgressionRootCanonical());
         const rhythmLabel = this.elements.rhythmSelector.selectedOptions[0]?.textContent || '';
         const bpm = this.elements.bpmInput.value;
 
