@@ -4,11 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resoluciones Blues</title>
+    <link rel="icon" type="image/jpeg" href="ICO.jpg">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="splash-active">
+    <!-- Pantalla de Inicio / Splash Screen -->
+    <div id="splash-screen" class="splash-screen" role="dialog" aria-label="Pantalla de inicio Resoluciones Blues">
+        <div class="splash-content">
+            <div class="splash-logo-wrap">
+                <img src="ICO.jpg" alt="Logo Resoluciones Blues" class="splash-logo">
+            </div>
+            <h2 class="splash-title">Resoluciones Blues</h2>
+            <p class="splash-tagline">Improvisación · Partitura 8vb · Mástil de Guitarra · Standards de Jazz</p>
+            <div class="splash-progress-track">
+                <div class="splash-progress-bar"></div>
+            </div>
+            <div class="splash-credits">
+                <span class="splash-credits-label">Diseñado por</span>
+                <span class="splash-credits-author">Juan Miguel Ríos Redondo</span>
+            </div>
+            <span class="splash-skip-hint">Toca para continuar</span>
+        </div>
+    </div>
+
     <div class="container">
         <h1>Resoluciones Blues</h1>
         <p class="subtitle">
@@ -284,18 +304,22 @@
 
             <div class="progression-controls">
                 <div class="input-group">
-                    <label for="progressionStyleSelect" class="input-label">Estilo (5 estilos):</label>
+                    <label for="progressionStyleSelect" class="input-label">Estilo:</label>
                     <select id="progressionStyleSelect" class="select-input">
-                        <option value="blues" selected>1. Blues &amp; Jazz-Blues (20 temas)</option>
-                        <option value="swing">2. Swing &amp; Mainstream Jazz (20 temas)</option>
-                        <option value="bossa">3. Bossa Nova &amp; Latin Jazz (20 temas)</option>
-                        <option value="modal">4. Modal, Cool &amp; Jazz-Funk (20 temas)</option>
-                        <option value="bebop">5. Bebop &amp; Jazz Balada (20 temas)</option>
+                        <option value="blues" selected>Blues &amp; Jazz-Blues</option>
+                        <option value="swing">Swing &amp; Mainstream Jazz</option>
+                        <option value="bossa">Bossa Nova &amp; Latin Jazz</option>
+                        <option value="modal">Modal, Cool &amp; Jazz-Funk</option>
+                        <option value="bebop">Bebop &amp; Jazz Balada</option>
                     </select>
                 </div>
                 <div class="input-group">
-                    <label for="progressionSelect" class="input-label">Tema / Standard (20 esenciales):</label>
+                    <label for="progressionSelect" class="input-label">Tema / Standard:</label>
                     <select id="progressionSelect" class="select-input"></select>
+                </div>
+                <div class="input-group">
+                    <label for="progressionKeySelect" class="input-label">Tonalidad del Tema:</label>
+                    <select id="progressionKeySelect" class="select-input"></select>
                 </div>
                 <div class="input-group">
                     <label for="progressionDensity" class="input-label">Notas por Compás:</label>
