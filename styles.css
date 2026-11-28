@@ -5,6 +5,184 @@
     box-sizing: border-box;
 }
 
+/* =========================================================================
+   PANTALLA DE INICIO (SPLASH SCREEN — 5 SEGUNDOS)
+   ========================================================================= */
+body.splash-active {
+    overflow: hidden;
+}
+
+.splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: radial-gradient(circle at 50% 38%, #162E4A 0%, #0C1821 56%, #050B11 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    cursor: pointer;
+    opacity: 1;
+    transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.splash-screen.splash-fade-out {
+    opacity: 0;
+    transform: scale(1.03);
+    pointer-events: none;
+}
+
+.splash-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 440px;
+    width: 100%;
+    gap: 0.9rem;
+}
+
+.splash-logo-wrap {
+    position: relative;
+    width: 175px;
+    height: 175px;
+    border-radius: 2rem;
+    padding: 4px;
+    background: linear-gradient(135deg, #38BDF8 0%, #22C55E 48%, #F59E0B 100%);
+    box-shadow: 0 0 36px rgba(56, 189, 248, 0.38), 0 0 60px rgba(245, 158, 11, 0.22);
+    animation: splashLogoIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+               splashGlowPulse 2.8s ease-in-out 0.95s infinite alternate;
+}
+
+.splash-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1.8rem;
+    display: block;
+}
+
+.splash-title {
+    margin: 0.35rem 0 0 0;
+    font-size: clamp(1.95rem, 6vw, 2.7rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #FFFFFF 0%, #BAE6FD 52%, #FDE68A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0;
+    animation: splashFadeUp 0.8s ease 0.35s forwards;
+}
+
+.splash-tagline {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #9FB8D0;
+    line-height: 1.45;
+    opacity: 0;
+    animation: splashFadeUp 0.8s ease 0.65s forwards;
+}
+
+.splash-progress-track {
+    width: 82%;
+    max-width: 280px;
+    height: 5px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 0.35rem;
+    opacity: 0;
+    animation: splashFadeUp 0.6s ease 0.85s forwards;
+}
+
+.splash-progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38BDF8 0%, #22C55E 50%, #F59E0B 100%);
+    animation: splashProgressFill 4.5s cubic-bezier(0.25, 0.1, 0.25, 1) 0.5s forwards;
+}
+
+.splash-credits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-top: 0.65rem;
+    opacity: 0;
+    animation: splashFadeUp 0.85s ease 1.05s forwards;
+}
+
+.splash-credits-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #7D95AC;
+}
+
+.splash-credits-author {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #F8FAFC;
+    letter-spacing: 0.02em;
+}
+
+.splash-skip-hint {
+    margin-top: 0.5rem;
+    font-size: 0.72rem;
+    color: #6B8299;
+    opacity: 0;
+    animation: splashFadeUp 0.8s ease 1.6s forwards;
+}
+
+@keyframes splashLogoIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.76) translateY(16px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes splashGlowPulse {
+    0% {
+        box-shadow: 0 0 28px rgba(56, 189, 248, 0.35), 0 0 48px rgba(245, 158, 11, 0.18);
+    }
+    100% {
+        box-shadow: 0 0 46px rgba(56, 189, 248, 0.62), 0 0 72px rgba(245, 158, 11, 0.36);
+    }
+}
+
+@keyframes splashFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes splashProgressFill {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+@media (max-width: 600px) {
+    .splash-logo-wrap {
+        width: 145px;
+        height: 145px;
+        border-radius: 1.6rem;
+    }
+
+    .splash-logo {
+        border-radius: 1.4rem;
+    }
+}
+
 /* Estilos base para el cuerpo de la página */
 body {
     font-family: 'Inter', sans-serif;
@@ -800,11 +978,16 @@ input[type="range"]::-moz-range-thumb {
     border: none;
 }
 
-/* Resaltado en VexFlow SVG y Mástil SVG */
+/* Resaltado de alto contraste en VexFlow SVG y Mástil SVG */
+.vf-stavenote.playing-svg {
+    filter: drop-shadow(0 0 4px rgba(225, 29, 72, 0.85));
+}
+
 .vf-stavenote.playing-svg path,
 .vf-stavenote.playing-svg text {
-    fill: #2563EB !important;
-    stroke: #2563EB !important;
+    fill: #E11D48 !important;
+    stroke: #E11D48 !important;
+    stroke-width: 1.25px;
 }
 
 .fret-dot-group {
