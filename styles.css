@@ -591,6 +591,68 @@ h1 {
     font-weight: 600;
 }
 
+.bar-edit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+    margin-top: 0.15rem;
+}
+
+.bar-oct-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.bar-mini-btn {
+    background-color: #2C3E50;
+    color: #E0E0E0;
+    border: 1px solid #455A70;
+    border-radius: 0.3rem;
+    padding: 0.1rem 0.36rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1.2;
+}
+
+.bar-mini-btn:hover {
+    background-color: #3498DB;
+    border-color: #3498DB;
+    color: #FFFFFF;
+}
+
+.bar-oct-label {
+    font-size: 0.68rem;
+    color: #A8B8C8;
+    font-weight: 600;
+    min-width: 28px;
+    text-align: center;
+}
+
+.bar-res-select {
+    flex: 1;
+    min-width: 0;
+    background-color: #1A2634;
+    color: #7DCEA0;
+    border: 1px solid #355068;
+    border-radius: 0.3rem;
+    padding: 0.14rem 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.bar-device-tag {
+    font-size: 0.68rem;
+    color: #7FB3D5;
+    font-weight: 600;
+    opacity: 0.92;
+}
+
 .bar-notes-preview {
     font-size: 0.75rem;
     color: #E0E0E0;

@@ -119,6 +119,8 @@
             <div class="practice-options-row">
                 <button id="loopToggleButton" type="button" class="mode-button" aria-pressed="false">Bucle: OFF</button>
                 <button id="chordToggleButton" type="button" class="mode-button selected" aria-pressed="true">Acorde Base (7ª): ON</button>
+                <button id="pivotToggleButton" type="button" class="mode-button selected" aria-pressed="true">Arpegio Pivote: ON</button>
+                <button id="elaborationsToggleButton" type="button" class="mode-button selected" aria-pressed="true">Elaboraciones Jazz: ON</button>
             </div>
 
             <!-- Botones de acción agrupados y centrados -->
@@ -324,8 +326,9 @@
                 <div class="input-group">
                     <label for="progressionDensity" class="input-label">Notas por Compás:</label>
                     <select id="progressionDensity" class="select-input">
+                        <option value="random" selected>Aleatorio (4, 6 u 8 notas)</option>
                         <option value="4">4 notas (Frase corta + resolución)</option>
-                        <option value="6" selected>6 notas (Frase media + resolución)</option>
+                        <option value="6">6 notas (Frase media + resolución)</option>
                         <option value="8">8 notas (Frase completa + resolución)</option>
                     </select>
                 </div>
