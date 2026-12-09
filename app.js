@@ -90,7 +90,10 @@ const App = {
             m7b5: { chordTones: ['1', 'b3', 'b5', 'b7'], tensions: ['2', '4', 'b6'], scaleSemitones: [0, 2, 3, 5, 6, 8, 10] },
             dim7: { chordTones: ['1', 'b3', 'b5', '6'], tensions: ['2', '4'], scaleSemitones: [0, 2, 3, 5, 6, 8, 9, 11] }
         },
-        // Elaboraciones melódicas organizadas (Laboratorio de Lenguaje de Jazz — aproximaciones y encierros)
+        // Elaboraciones melódicas organizadas (Laboratorio de Lenguaje de Jazz — Aproximaciones 1 a 23)
+        // Orden métrico en 4/4 (corcheas):
+        // - Impares (1, 3, 5 notas): inician en contratiempo (silencio de corchea en t.1 -> notas en 1&) para que la Nota Objetivo caiga en tiempo fuerte (t.2, t.3 o t.4)
+        // - Pares (2, 4 notas): inician en tiempo fuerte (t.1) para que la Nota Objetivo caiga en tiempo fuerte (t.2 o t.3)
         jazzApproachPatterns: {
             1: [
                 { name: 'Crom. Abajo (CB)', ops: ['CB'] },
@@ -106,21 +109,24 @@ const App = {
             ],
             3: [
                 { name: 'DCB + SA', ops: ['DCB', 'SA'] },
+                { name: 'DCA + CB', ops: ['DCA', 'CB'] },
                 { name: 'SA + DCB', ops: ['SA', 'DCB'] },
-                { name: 'Encierro (WB, CA, CB)', ops: ['WB', 'CA', 'CB'] }
+                { name: 'CB + DCA', ops: ['CB', 'DCA'] }
             ],
             4: [
-                { name: 'Encierro (DCB, DCA)', ops: ['DCB', 'DCA'] },
-                { name: 'Encierro (DCA, DCB)', ops: ['DCA', 'DCB'] },
-                { name: 'Encierro (DCB, SA, CB)', ops: ['DCB', 'SA', 'CB'] },
+                { name: 'DCB + DCA', ops: ['DCB', 'DCA'] },
+                { name: 'DCA + DCB', ops: ['DCA', 'DCB'] },
+                { name: 'DCB + SA + CB', ops: ['DCB', 'SA', 'CB'] },
+                { name: 'SA + DCB + SA', ops: ['SA', 'DCB', 'SA'] },
+                { name: 'CB + DCA + CB', ops: ['CB', 'DCA', 'CB'] },
                 { name: 'Est. Const. (T+ T- C+ C-)', ops: ['WA', 'WB', 'CA', 'CB'] },
                 { name: 'Est. Const. (T+ T- C- C+)', ops: ['WA', 'WB', 'CB', 'CA'] },
                 { name: 'Est. Const. (T- T+ C- C+)', ops: ['WB', 'WA', 'CB', 'CA'] },
                 { name: 'Est. Const. (T- T+ C+ C-)', ops: ['WB', 'WA', 'CA', 'CB'] }
             ],
             5: [
-                { name: 'Encierro (DCB, DCA, CB)', ops: ['DCB', 'DCA', 'CB'] },
-                { name: 'Encierro (DCA, DCB, CA)', ops: ['DCA', 'DCB', 'CA'] },
+                { name: 'DCB + DCA + CB', ops: ['DCB', 'DCA', 'CB'] },
+                { name: 'DCA + DCB + CA', ops: ['DCA', 'DCB', 'CA'] },
                 { name: '(CA, CB)x2 + CA', ops: ['CA', 'CB', 'CA', 'CB', 'CA'] },
                 { name: '(CB, CA)x2 + CB', ops: ['CB', 'CA', 'CB', 'CA', 'CB'] }
             ]
@@ -1078,7 +1084,9 @@ const App = {
         const targetInfo = targetNextInterval ? this.buildNoteInfo(targetNextInterval, 'resolution', oct, rootCanonical) : null;
         const targetMidi = targetInfo ? targetInfo.midi : null;
 
-        // 1) Elaboración melódica organizada (Laboratorio de Lenguaje de Jazz) apuntando a la resolución o a una nota del acorde
+        // 1) Elaboración melódica organizada (Laboratorio de Lenguaje de Jazz) respetando el orden métrico en 4/4:
+        //    - Aproximación impar (1, 3, 5 notas): silencio inicial en t.1 para que la nota objetivo caiga en tiempo fuerte
+        //    - Aproximación par (2, 4 notas): inicia en tiempo fuerte (t.1) para que la nota objetivo caiga en tiempo fuerte
         if (this.state.useMelodicElaborations && numNotes >= 1 && numNotes <= 5 && Math.random() < 0.4) {
             const patterns = this.data.jazzApproachPatterns[numNotes];
             if (patterns && patterns.length > 0) {
@@ -1091,7 +1099,14 @@ const App = {
                     const lastMidi = elabNotes[elabNotes.length - 1].midi;
                     const dist = targetMidi !== null ? Math.abs(lastMidi - targetMidi) : 1;
                     if (dist >= 1 && dist <= 5) {
-                        return elabNotes.map(n => ({ interval: n.interval, explicitMidi: n.midi, isRest: false }));
+                        const mapped = elabNotes.map(n => ({ interval: n.interval, explicitMidi: n.midi, isRest: false }));
+                        const firstResLen = this.state.selectedResolutions.length > 0
+                            ? (this.getResolutionById(this.state.selectedResolutions[0])?.formula.length || 0)
+                            : 0;
+                        if (numNotes % 2 === 1 && (1 + numNotes + firstResLen) <= 8) {
+                            mapped.unshift({ interval: '1', octaveOffset: 0, isRest: true });
+                        }
+                        return mapped;
                     }
                 }
             }
@@ -2380,12 +2395,248 @@ const App = {
         return list.find(s => s.id === selectedId) || list[0];
     },
 
+    createRestNote: function (barRootCanonical, barOct, barIdx) {
+        const rest = this.buildNoteInfo('1', 'random', barOct, barRootCanonical);
+        rest.isRest = true;
+        rest.barIndex = barIdx;
+        return rest;
+    },
+
+    getLastSoundingMidi: function (notes) {
+        if (!notes || notes.length === 0) return null;
+        for (let i = notes.length - 1; i >= 0; i--) {
+            if (!notes[i].isRest && Number.isFinite(notes[i].midi)) {
+                return notes[i].midi;
+            }
+        }
+        return null;
+    },
+
+    // Construye un compás SIN resolución blues, usando Aproximaciones + Nota Objetivo en tiempo fuerte
+    // (o Arpegio Pivote) para equilibrar el pasaje musical según el orden métrico en 4/4:
+    // - 1 nota:  [𝄾 (t.1)] [aprox (1&)] -> [OBJETIVO (t.2)] + notas de cierre / 2da aprox.
+    // - 2 notas: [aprox1 (t.1), aprox2 (1&)] -> [OBJETIVO (t.2)] + notas de cierre o 2da aprox. en t.3 -> Obj. en t.4
+    // - 3 notas: [𝄾 (t.1)] [aprox1 (1&), aprox2 (t.2), aprox3 (2&)] -> [OBJETIVO (t.3)] + notas de cierre
+    // - 4 notas: [aprox1..4 (t.1, 1&, t.2, 2&)] -> [OBJETIVO (t.3)] + notas de cierre
+    // - 5 notas: [𝄾 (t.1)] [aprox1..5 (1&, t.2, 2&, t.3, 3&)] -> [OBJETIVO (t.4)] + nota de cierre opcional
+    buildApproachTargetBarData: function (barDef, barIdx, targetNotes, barOct, prevBarEndMidi, baseRootIndex) {
+        const barRootIndex = (baseRootIndex + barDef.deg) % 12;
+        const barRootCanonical = this.data.chromaticNotesCanonical[barRootIndex];
+        const barRootDisplay = this.getDisplayNoteName(barRootCanonical);
+        const isMinor = ['m7', 'm7b5', 'dim7'].includes(barDef.qual);
+        const chordSymbol = `${barRootDisplay}${barDef.qual}`;
+
+        const chordDef = this.data.chordTonesAndTensions[barDef.qual] || this.data.chordTonesAndTensions['7'];
+        const harmonicPool = [...chordDef.chordTones, ...chordDef.tensions];
+
+        // Auxiliar para agregar notas de cierre ("tag notes") del acorde/tensiones con conducción suave
+        const appendTagNotes = (currentNotes, maxTagCount) => {
+            const added = [];
+            for (let t = 0; t < maxTagCount && (currentNotes.length + added.length) < 8; t++) {
+                const lastMidi = this.getLastSoundingMidi([...currentNotes, ...added]);
+                const usedMidis = new Set([...currentNotes, ...added].filter(n => !n.isRest).map(n => n.midi));
+                let cands = [];
+                [barOct, barOct - 1, barOct + 1].forEach(o => {
+                    if (o < 2 || o > 5) return;
+                    harmonicPool.forEach(iv => {
+                        const info = this.buildNoteInfo(iv, 'random', o, barRootCanonical);
+                        if (info.midi >= 40 && info.midi <= 84 && info.midi !== lastMidi) {
+                            cands.push(info);
+                        }
+                    });
+                });
+                const fresh = cands.filter(c => !usedMidis.has(c.midi));
+                if (fresh.length > 0) cands = fresh;
+                if (lastMidi !== null) {
+                    cands.sort((a, b) => this.scoreVoiceLeadingDistance(Math.abs(a.midi - lastMidi)) - this.scoreVoiceLeadingDistance(Math.abs(b.midi - lastMidi)));
+                }
+                if (cands.length > 0) {
+                    const chosen = cands[Math.floor(Math.random() * Math.min(2, cands.length))];
+                    chosen.isRest = false;
+                    added.push(chosen);
+                }
+            }
+            return added;
+        };
+
+        // ~25% de los compases sin resolución usan Arpegio Pivote (Inv. 0..3) + notas de cierre para mayor variedad
+        if (this.state.usePivotArpeggio && Math.random() < 0.25) {
+            const pivotResult = this.buildBestPivotArpeggioNotes(
+                barRootCanonical, barDef.qual, barOct, 4, prevBarEndMidi, null
+            );
+            if (pivotResult && pivotResult.notes.length === 4) {
+                const extraCount = targetNotes >= 8 ? 3 : (targetNotes >= 6 ? 2 : 0);
+                const notes = [...pivotResult.notes, ...appendTagNotes(pivotResult.notes, extraCount)];
+                if (notes.length > 0) notes[0].chordSymbol = chordSymbol;
+                notes.forEach(n => { n.barIndex = barIdx; });
+                return {
+                    barIndex: barIdx,
+                    barDef,
+                    barOct,
+                    targetNotes,
+                    rootCanonical: barRootCanonical,
+                    quality: barDef.qual,
+                    isMinor,
+                    chordSymbol,
+                    resolutionId: 'none',
+                    resolutionName: 'Sin resolución',
+                    phraseDevice: `Pivote Inv.${pivotResult.inv} (sin res.)`,
+                    notes
+                };
+            }
+        }
+
+        // Elegir longitud de aproximación (1..5 notas) compatible con la densidad deseada del compás
+        let candidateCounts;
+        if (targetNotes <= 4) {
+            candidateCounts = [2, 1, 3];
+        } else if (targetNotes === 6) {
+            candidateCounts = [3, 4, 2, 5];
+        } else {
+            candidateCounts = [4, 5, 3, 2];
+        }
+        // Rotar orden para variedad real entre compases
+        const orderedCounts = [...candidateCounts].sort(() => Math.random() - 0.5);
+
+        // Candidatos de Nota Objetivo (prioridad a notas del acorde 1, 3/b3, 5, 7/b7 y luego tensiones)
+        const targetPool = [...chordDef.chordTones, ...chordDef.tensions.slice(0, 2)];
+        const targetCandidates = [];
+        [barOct, barOct + 1, barOct - 1].forEach(o => {
+            if (o < 2 || o > 5) return;
+            targetPool.forEach((iv, idx) => {
+                const info = this.buildNoteInfo(iv, 'random', o, barRootCanonical);
+                if (info.midi >= 43 && info.midi <= 81) {
+                    const distPrev = prevBarEndMidi !== null ? Math.abs(info.midi - prevBarEndMidi) : 2;
+                    // Priorizar notas del acorde y registro cercano al compás anterior
+                    const chordBonus = idx < chordDef.chordTones.length ? 0 : 3;
+                    targetCandidates.push({
+                        info,
+                        score: chordBonus + Math.abs(o - barOct) * 4 + (distPrev <= 5 ? distPrev * 0.6 : distPrev) + Math.random() * 2
+                    });
+                }
+            });
+        });
+        targetCandidates.sort((a, b) => a.score - b.score);
+
+        let builtNotes = null;
+        let phraseDevice = 'Aproximación + Objetivo';
+
+        for (const approachLen of orderedCounts) {
+            const patterns = this.data.jazzApproachPatterns[approachLen];
+            if (!patterns || patterns.length === 0) continue;
+            const shuffledPats = [...patterns].sort(() => Math.random() - 0.5);
+
+            for (const targetCand of targetCandidates.slice(0, 6)) {
+                const targetNote = targetCand.info;
+                for (const pat of shuffledPats) {
+                    const elabNotes = this.buildApproachElaborationNotes(
+                        pat.ops, targetNote.midi, barRootCanonical, chordDef.scaleSemitones
+                    );
+                    if (!elabNotes || elabNotes.length !== approachLen) continue;
+
+                    // Validar enlace suave desde el compás anterior si la frase arranca en tiempo 1 (sin silencio previo)
+                    const isOdd = (approachLen % 2 === 1);
+                    if (!isOdd && prevBarEndMidi !== null) {
+                        const entryDist = Math.abs(elabNotes[0].midi - prevBarEndMidi);
+                        if (entryDist === 0 || entryDist > 5) continue;
+                    }
+
+                    const seq = [];
+                    // Regla métrica: aproximación de longitud IMPAR (1, 3, 5) inicia en contratiempo (1&) con silencio en t.1
+                    // para que la Nota Objetivo caiga exactamente en tiempo fuerte (t.2, t.3 o t.4)
+                    if (isOdd) {
+                        seq.push(this.createRestNote(barRootCanonical, barOct, barIdx));
+                    }
+                    seq.push(...elabNotes);
+                    targetNote.isRest = false;
+                    seq.push(targetNote);
+
+                    const targetBeat = Math.floor((seq.length - 1) / 2) + 1; // t.2, t.3 o t.4
+
+                    // Si es aproximación de 2 notas (target en t.2) y el compás pide 6-8 notas,
+                    // podemos encadenar una 2da aproximación de 2 notas en t.3 -> Objetivo #2 en t.4 (Ejercicio #4 del PDF)
+                    if (approachLen === 2 && targetNotes >= 6 && Math.random() < 0.5) {
+                        // Slot 3 (2&): silencio o nota de paso del acorde
+                        if (targetNotes >= 8) {
+                            seq.push(...appendTagNotes(seq, 1));
+                        } else {
+                            seq.push(this.createRestNote(barRootCanonical, barOct, barIdx));
+                        }
+                        // Slots 4-5 (t.3, 3&) -> Objetivo #2 en slot 6 (t.4)
+                        const secondTarget = targetCandidates.find(c => c.info.midi !== targetNote.midi && Math.abs(c.info.midi - targetNote.midi) <= 7)?.info;
+                        if (secondTarget) {
+                            const pat2 = this.data.jazzApproachPatterns[2][Math.floor(Math.random() * this.data.jazzApproachPatterns[2].length)];
+                            const elab2 = this.buildApproachElaborationNotes(pat2.ops, secondTarget.midi, barRootCanonical, chordDef.scaleSemitones);
+                            if (elab2 && elab2.length === 2) {
+                                seq.push(...elab2);
+                                secondTarget.isRest = false;
+                                seq.push(secondTarget);
+                                if (targetNotes >= 8 && seq.length < 8) {
+                                    seq.push(...appendTagNotes(seq, 1));
+                                }
+                                builtNotes = seq;
+                                phraseDevice = `Doble Aprox. (${pat.name} → ${targetNote.interval} t.2 / ${secondTarget.interval} t.4)`;
+                                break;
+                            }
+                        }
+                    }
+
+                    // Notas de cierre ("tag notes") tras la Nota Objetivo sin pasarse de 8 corcheas (4/4 estricto)
+                    const remainingSlots = Math.max(0, Math.min(8, targetNotes) - seq.length);
+                    const maxTags = approachLen === 5
+                        ? (targetNotes >= 8 ? 1 : 0)
+                        : Math.min(remainingSlots, approachLen >= 3 ? 2 : 3);
+                    if (maxTags > 0) {
+                        seq.push(...appendTagNotes(seq, maxTags));
+                    }
+
+                    builtNotes = seq;
+                    phraseDevice = `Aprox. ${approachLen}n (${pat.name}) → Obj. ${targetNote.interval} (t.${targetBeat})`;
+                    break;
+                }
+                if (builtNotes) break;
+            }
+            if (builtNotes) break;
+        }
+
+        // Respaldo melódico limpio si ningún patrón encajó en rango de guitarra
+        if (!builtNotes) {
+            const seed = targetCandidates[0]?.info || this.buildNoteInfo('3', 'random', barOct, barRootCanonical);
+            seed.isRest = false;
+            builtNotes = [seed, ...appendTagNotes([seed], Math.max(2, Math.min(5, targetNotes - 1)))];
+            phraseDevice = 'Acorde + Tensiones (sin res.)';
+        }
+
+        if (builtNotes.length > 0) {
+            builtNotes[0].chordSymbol = chordSymbol;
+        }
+        builtNotes.forEach(n => { n.barIndex = barIdx; });
+
+        return {
+            barIndex: barIdx,
+            barDef,
+            barOct,
+            targetNotes,
+            rootCanonical: barRootCanonical,
+            quality: barDef.qual,
+            isMinor,
+            chordSymbol,
+            resolutionId: 'none',
+            resolutionName: 'Sin resolución',
+            phraseDevice,
+            notes: builtNotes
+        };
+    },
+
     // Construye un compás individual con:
-    // - Notas del acorde + tensiones disponibles (sin notas a evitar)
-    // - Arpegio Pivote desde cualquier inversión (Inv. 0, 1, 2, 3)
-    // - Elaboraciones melódicas organizadas del Laboratorio de Lenguaje de Jazz
+    // - Si chosenRes es null/'none': compás equilibrado de Aproximación + Nota Objetivo (en tiempo fuerte) o Arpegio Pivote
+    // - Si chosenRes es una resolución blues: enlace con Elaboraciones Jazz (en su orden métrico correcto), Arpegio Pivote o Acorde+Tensiones
     // - Entrada y salida de la resolución con prioridad a tono/medio tono (1-2 semitonos) o silencio, máx. 4ta justa (5)
     buildProgressionBarData: function (barDef, barIdx, targetNotes, barOct, chosenRes, prevBarEndMidi, baseRootIndex) {
+        if (!chosenRes || chosenRes === 'none') {
+            return this.buildApproachTargetBarData(barDef, barIdx, targetNotes, barOct, prevBarEndMidi, baseRootIndex);
+        }
+
         const barRootIndex = (baseRootIndex + barDef.deg) % 12;
         const barRootCanonical = this.data.chromaticNotesCanonical[barRootIndex];
         const barRootDisplay = this.getDisplayNoteName(barRootCanonical);
@@ -2419,7 +2670,7 @@ const App = {
         if (this.state.usePivotArpeggio && approachCount >= 3) deviceOrder.push('pivot');
         deviceOrder.push('harmonic');
 
-        // Rotar según barIdx + azar para lograr variedad real entre compases
+        // Rotar según azar para lograr variedad real entre compases
         const roll = Math.random();
         const tryFirst = (deviceOrder.includes('elaboration') && roll < 0.36)
             ? 'elaboration'
@@ -2427,8 +2678,10 @@ const App = {
                 ? 'pivot'
                 : 'harmonic';
 
-        // Opción A: Elaboraciones Melódicas Organizadas (Encierros / Aproximaciones Cromáticas y Diatónicas)
+        // Opción A: Elaboraciones Melódicas Organizadas respetando su orden métrico en 4/4
         if (tryFirst === 'elaboration' && this.state.useMelodicElaborations && approachCount >= 1 && approachCount <= 5) {
+            // Si approachCount es impar (1 o 3) y cabe un silencio inicial en t.1, la resolución aterriza en tiempo fuerte
+            const needsLeadingRest = (approachCount % 2 === 1) && (1 + approachCount + resNotes.length <= 8);
             const patterns = this.data.jazzApproachPatterns[approachCount];
             if (patterns && patterns.length > 0) {
                 const shuffled = [...patterns].sort(() => Math.random() - 0.5);
@@ -2437,9 +2690,12 @@ const App = {
                     if (!elabNotes || elabNotes.length !== approachCount) continue;
                     const firstDist = prevBarEndMidi !== null ? Math.abs(elabNotes[0].midi - prevBarEndMidi) : 2;
                     const lastDist = Math.abs(elabNotes[elabNotes.length - 1].midi - resStartMidi);
-                    if (lastDist >= 1 && lastDist <= 5 && (prevBarEndMidi === null || firstDist <= 5)) {
-                        approachNotes = elabNotes;
-                        phraseDevice = pat.name;
+                    if (lastDist >= 1 && lastDist <= 5 && (needsLeadingRest || prevBarEndMidi === null || firstDist <= 5)) {
+                        approachNotes = needsLeadingRest
+                            ? [this.createRestNote(barRootCanonical, barOct, barIdx), ...elabNotes]
+                            : elabNotes;
+                        const landBeat = Math.floor(approachNotes.length / 2) + 1;
+                        phraseDevice = `Aprox. ${approachCount}n (${pat.name}) → Res. (t.${landBeat})`;
                         break;
                     }
                 }
@@ -2594,6 +2850,46 @@ const App = {
         const recentResIds = [];
         const resUsageCount = new Map();
 
+        // Plan equilibrado de resoluciones: NO colocar resolución blues en todos los compases.
+        // Alternar ~45-50% compases con Resolución Blues y ~50-55% compases con Aproximaciones + Nota Objetivo / Pivote
+        // para equilibrar el discurso musical y dar respiración al pasaje.
+        const totalBars = template.length;
+        const useResolutionPlan = new Array(totalBars).fill(false);
+        let consecutiveRes = 0;
+        let consecutiveNonRes = 0;
+        const startWithRes = Math.random() < 0.35;
+
+        for (let i = 0; i < totalBars; i++) {
+            const isCadentialBar = (i === totalBars - 1) || ((i + 1) % 4 === 0);
+            let wantRes;
+            if (i === 0) {
+                wantRes = startWithRes;
+            } else if (consecutiveRes >= 2) {
+                wantRes = false;
+            } else if (consecutiveNonRes >= 2) {
+                wantRes = true;
+            } else if (isCadentialBar) {
+                wantRes = Math.random() < 0.72;
+            } else {
+                wantRes = Math.random() < 0.42;
+            }
+            useResolutionPlan[i] = wantRes;
+            if (wantRes) {
+                consecutiveRes++;
+                consecutiveNonRes = 0;
+            } else {
+                consecutiveNonRes++;
+                consecutiveRes = 0;
+            }
+        }
+        // Garantizar al menos 1 compás con resolución y 1 compás sin resolución (aproximación/pivote)
+        if (!useResolutionPlan.some(Boolean) && totalBars > 0) {
+            useResolutionPlan[totalBars - 1] = true;
+        }
+        if (useResolutionPlan.every(Boolean) && totalBars > 1) {
+            useResolutionPlan[0] = false;
+        }
+
         const bars = template.map((barDef, barIdx) => {
             const barRootIndex = (baseRootIndex + barDef.deg) % 12;
             const isMinor = ['m7', 'm7b5', 'dim7'].includes(barDef.qual);
@@ -2620,29 +2916,33 @@ const App = {
                 barOct = candidateOcts[0];
             }
 
-            // Seleccionar resolución priorizando MÁXIMA VARIEDAD (evitar repetir las últimas 2 y equilibrar usos)
-            const fullPool = isMinor ? this.data.resolutionsMinor : this.data.resolutionsMajor;
-            let resPool = fullPool.filter(r => r.formula.length <= targetNotesPerBar);
-            if (resPool.length === 0) resPool = fullPool;
+            let chosenRes = null;
+            if (useResolutionPlan[barIdx]) {
+                // Seleccionar resolución priorizando MÁXIMA VARIEDAD (evitar repetir las últimas 2 y equilibrar usos)
+                const fullPool = isMinor ? this.data.resolutionsMinor : this.data.resolutionsMajor;
+                let resPool = fullPool.filter(r => r.formula.length <= targetNotesPerBar);
+                if (resPool.length === 0) resPool = fullPool;
 
-            const notRecent = resPool.filter(r => !recentResIds.includes(r.id));
-            const varietyPool = notRecent.length > 0 ? notRecent : resPool;
+                const notRecent = resPool.filter(r => !recentResIds.includes(r.id));
+                const varietyPool = notRecent.length > 0 ? notRecent : resPool;
 
-            // Ordenar por menor número de usos previos y elegir aleatoriamente entre las menos usadas
-            varietyPool.sort((a, b) => (resUsageCount.get(a.id) || 0) - (resUsageCount.get(b.id) || 0));
-            const minCount = resUsageCount.get(varietyPool[0].id) || 0;
-            const leastUsed = varietyPool.filter(r => (resUsageCount.get(r.id) || 0) === minCount);
-            const chosenRes = leastUsed[Math.floor(Math.random() * leastUsed.length)];
+                // Ordenar por menor número de usos previos y elegir aleatoriamente entre las menos usadas
+                varietyPool.sort((a, b) => (resUsageCount.get(a.id) || 0) - (resUsageCount.get(b.id) || 0));
+                const minCount = resUsageCount.get(varietyPool[0].id) || 0;
+                const leastUsed = varietyPool.filter(r => (resUsageCount.get(r.id) || 0) === minCount);
+                chosenRes = leastUsed[Math.floor(Math.random() * leastUsed.length)];
 
-            resUsageCount.set(chosenRes.id, (resUsageCount.get(chosenRes.id) || 0) + 1);
-            recentResIds.push(chosenRes.id);
-            if (recentResIds.length > 2) recentResIds.shift();
+                resUsageCount.set(chosenRes.id, (resUsageCount.get(chosenRes.id) || 0) + 1);
+                recentResIds.push(chosenRes.id);
+                if (recentResIds.length > 2) recentResIds.shift();
+            }
 
             const barData = this.buildProgressionBarData(
                 barDef, barIdx, targetNotesPerBar, barOct, chosenRes, prevBarEndMidi, baseRootIndex
             );
-            if (barData.notes.length > 0) {
-                prevBarEndMidi = barData.notes[barData.notes.length - 1].midi;
+            const lastMidi = this.getLastSoundingMidi(barData.notes);
+            if (lastMidi !== null) {
+                prevBarEndMidi = lastMidi;
             }
             return barData;
         });
@@ -2659,12 +2959,12 @@ const App = {
         const baseRootCanonical = this.getActiveProgressionRootCanonical();
         const baseRootIndex = this.data.chromaticNotesCanonical.indexOf(baseRootCanonical);
         const clampedOct = Math.max(2, Math.min(5, newOctave));
-        const chosenRes = this.getResolutionById(newResolutionId) ||
-            (bar.isMinor ? this.data.resolutionsMinor[0] : this.data.resolutionsMajor[0]);
+        const chosenRes = newResolutionId === 'none'
+            ? null
+            : (this.getResolutionById(newResolutionId) ||
+                (bar.isMinor ? this.data.resolutionsMinor[0] : this.data.resolutionsMajor[0]));
         const prevBar = barIdx > 0 ? bars[barIdx - 1] : null;
-        const prevBarEndMidi = prevBar && prevBar.notes.length > 0
-            ? prevBar.notes[prevBar.notes.length - 1].midi
-            : null;
+        const prevBarEndMidi = prevBar ? this.getLastSoundingMidi(prevBar.notes) : null;
 
         bars[barIdx] = this.buildProgressionBarData(
             bar.barDef,
@@ -2750,7 +3050,11 @@ const App = {
 
             const resSelect = document.createElement('select');
             resSelect.className = 'bar-res-select';
-            resSelect.title = 'Cambiar el tipo de resolución de este compás';
+            resSelect.title = 'Cambiar el tipo de resolución o usar aproximación libre en este compás';
+            const noneOpt = document.createElement('option');
+            noneOpt.value = 'none';
+            noneOpt.textContent = 'Sin res. (Aprox. / Pivote)';
+            resSelect.appendChild(noneOpt);
             const validResList = bar.isMinor ? this.data.resolutionsMinor : this.data.resolutionsMajor;
             validResList.forEach(r => {
                 const opt = document.createElement('option');
@@ -2758,7 +3062,7 @@ const App = {
                 opt.textContent = r.shortLabel || r.name;
                 resSelect.appendChild(opt);
             });
-            if (bar.resolutionId) resSelect.value = bar.resolutionId;
+            resSelect.value = bar.resolutionId || 'none';
             resSelect.addEventListener('click', (ev) => ev.stopPropagation());
             resSelect.addEventListener('change', (ev) => {
                 ev.stopPropagation();
