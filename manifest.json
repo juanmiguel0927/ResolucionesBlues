@@ -1,0 +1,25 @@
+{
+  "name": "Resoluciones Blues — Improvisación y Guitarra",
+  "short_name": "Resoluciones Blues",
+  "description": "Entrenador interactivo de resoluciones blues, partitura 8vb, mástil de guitarra y repertorio de jazz.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EBF1F7",
+  "theme_color": "#1E8449",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "ICO.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "ICO.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

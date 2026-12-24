@@ -3,13 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1E8449">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Resoluciones Blues">
     <title>Resoluciones Blues</title>
+    <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/jpeg" href="ICO.jpg">
+    <link rel="apple-touch-icon" href="ICO.jpg">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="splash-active">
+<body class="splash-active theme-light">
     <!-- Pantalla de Inicio / Splash Screen -->
     <div id="splash-screen" class="splash-screen" role="dialog" aria-label="Pantalla de inicio Resoluciones Blues">
         <div class="splash-content">
@@ -25,7 +31,6 @@
                 <span class="splash-credits-label">Diseñado por</span>
                 <span class="splash-credits-author">Juan Miguel Ríos Redondo</span>
             </div>
-            <span class="splash-skip-hint">Toca para continuar</span>
         </div>
     </div>
 
@@ -36,9 +41,29 @@
         </p>
         <p class="credits">Diseñado por Juan Miguel Ríos Redondo</p>
 
-        <!-- Barra de Acceso Rápido a Secciones y Tutorial -->
+        <!-- Barra Activa de Modo Guiado Automático (visible solo en modo guiado) -->
+        <div id="guided-session-bar" class="guided-session-bar hidden" role="region" aria-label="Sesión guiada activa">
+            <div class="guided-session-top">
+                <span id="guided-step-badge" class="guided-step-badge">Paso 1 de 17</span>
+                <span id="guided-step-title" class="guided-step-title">Resoluciones Mayores Base</span>
+                <button type="button" id="guided-exit-btn" class="mini-pill guided-exit-btn">Salir a Modo Libre</button>
+            </div>
+            <p id="guided-step-desc" class="guided-step-desc"></p>
+            <div class="guided-progress-track">
+                <div id="guided-progress-fill" class="guided-progress-fill"></div>
+            </div>
+            <div class="guided-session-actions">
+                <button type="button" id="guided-prev-btn" class="mode-button">← Anterior</button>
+                <button type="button" id="guided-play-btn" class="small-play-button">▶ Escuchar paso</button>
+                <button type="button" id="guided-next-btn" class="study-action-btn study-btn-repertoire">Completar y Siguiente →</button>
+            </div>
+        </div>
+
+        <!-- Barra de Acceso Rápido a Secciones, Tema, Plan de Trabajo y Tutorial -->
         <div class="workspace-toolbar">
             <div class="toolbar-group">
+                <button type="button" id="theme-toggle-button" class="mini-pill theme-toggle-btn" title="Cambiar entre modo claro y modo oscuro">🌙 Modo Oscuro</button>
+                <button type="button" id="open-study-plan-button" class="mini-pill study-plan-trigger-btn" title="Abrir plan de trabajo guiado">🎯 Plan de Trabajo</button>
                 <button type="button" id="collapse-unused-button" class="mini-pill">Minimizar inactivas</button>
                 <button type="button" id="expand-all-button" class="mini-pill">Expandir todo</button>
                 <button type="button" id="start-tutorial-button" class="mini-pill tutorial-trigger-btn">? Tutorial</button>
@@ -69,6 +94,10 @@
                 <div class="input-group">
                     <label for="bpm" class="input-label">BPM: <span id="bpmValue">120</span></label>
                     <input type="range" id="bpm" class="text-input" value="120" min="40" max="240">
+                </div>
+                <div class="input-group">
+                    <label for="volumeRange" class="input-label">Volumen: <span id="volumeValue">85%</span></label>
+                    <input type="range" id="volumeRange" class="text-input" value="85" min="0" max="100">
                 </div>
                 <div class="input-group">
                     <label for="rhythm" class="input-label">Ritmo:</label>
@@ -119,9 +148,16 @@
             <div class="practice-options-row">
                 <button id="loopToggleButton" type="button" class="mode-button" aria-pressed="false">Bucle: OFF</button>
                 <button id="chordToggleButton" type="button" class="mode-button selected" aria-pressed="true">Acorde Base (7ª): ON</button>
+                <button id="walkingBassToggleButton" type="button" class="mode-button selected" aria-pressed="true">Walking Bass: ON</button>
+                <button id="countInToggleButton" type="button" class="mode-button selected" aria-pressed="true">Cuenta Previa (4): ON</button>
+                <button id="callResponseToggleButton" type="button" class="mode-button" aria-pressed="false">Pregunta/Respuesta: OFF</button>
+                <button id="speedTrainerToggleButton" type="button" class="mode-button" aria-pressed="false">Acelerador (+5 BPM): OFF</button>
                 <button id="pivotToggleButton" type="button" class="mode-button selected" aria-pressed="true">Arpegio Pivote: ON</button>
                 <button id="elaborationsToggleButton" type="button" class="mode-button selected" aria-pressed="true">Elaboraciones Jazz: ON</button>
             </div>
+
+            <!-- Indicador en vivo de Cuenta Previa / Pregunta y Respuesta / Acelerador -->
+            <div id="playback-status-banner" class="playback-status-banner hidden" aria-live="polite"></div>
 
             <!-- Botones de acción agrupados y centrados -->
             <div class="action-buttons-row">
@@ -282,6 +318,31 @@
             </div>
         </div>
 
+        <!-- Panel de Plan de Trabajo Guiado (minimizado por defecto; se abre desde "Plan de Trabajo") -->
+        <div class="panel collapsible-panel collapsed" id="study-plan-panel" data-section="study-plan">
+            <div class="panel-header-bar">
+                <div class="combination-title-group">
+                    <span class="section-title panel-header-title combination-title">Plan de Trabajo Guiado — Resoluciones Aplicadas al Repertorio</span>
+                    <span id="study-plan-progress-badge" class="study-progress-badge">0 / 6 fases</span>
+                </div>
+                <button type="button" class="collapse-toggle-btn" aria-expanded="false" title="Minimizar / Expandir">+</button>
+            </div>
+            <div class="panel-body">
+                <div class="study-plan-summary">
+                    <p class="study-plan-intro">
+                        Sigue estas 6 fases progresivas para dominar todas las resoluciones mayores y menores, sus digitaciones en el mástil y su aplicación real sobre standards de Blues, Swing, Modal, Bossa Nova y Bebop.
+                    </p>
+                    <div class="study-plan-progress-row">
+                        <div class="study-plan-progress-track">
+                            <div id="study-plan-progress-fill" class="study-plan-progress-fill"></div>
+                        </div>
+                        <button type="button" id="reset-study-plan-button" class="mini-pill">Reiniciar progreso</button>
+                    </div>
+                </div>
+                <div id="study-plan-grid" class="study-plan-grid"></div>
+            </div>
+        </div>
+
         <!-- Panel de Progresión Armónica Blues y Standards de Jazz -->
         <div class="panel collapsible-panel collapsed" id="progression-panel" data-section="progression">
             <div class="panel-header-bar">
@@ -352,6 +413,13 @@
                 <div id="progression-staff-container" class="svg-scroll-container staff-box"></div>
             </div>
 
+            <!-- Mástil Sincronizado del Compás Activo en la Progresión -->
+            <div class="visual-block" id="progression-fretboard-block">
+                <span class="subsection-title" id="progression-fretboard-label">Mástil Sincronizado — Haz clic en un compás o reproduce para ver la digitación</span>
+                <div id="progression-fretboard-container" class="svg-scroll-container fretboard-box"></div>
+                <pre id="progression-tab-container" class="guitar-tab-box"></pre>
+            </div>
+
             <div class="action-buttons-row">
                 <button id="export-progression-jpeg-button" type="button" class="action-button export-jpeg-btn">Exportar Progresión JPEG</button>
                 <button id="export-progression-pdf-button" type="button" class="action-button export-pdf-btn">Exportar Progresión PDF</button>
@@ -370,6 +438,30 @@
                     <span class="empty-hint">Aún no has guardado frases favoritas.</span>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal de Bienvenida: Elegir Modo Guiado o Modo Libre -->
+    <div id="welcome-mode-backdrop" class="welcome-mode-backdrop hidden" aria-hidden="true"></div>
+    <div id="welcome-mode-modal" class="welcome-mode-modal hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-mode-title">
+        <div class="welcome-mode-header">
+            <img src="ICO.jpg" alt="Resoluciones Blues" class="welcome-mode-icon">
+            <div>
+                <h2 id="welcome-mode-title" class="welcome-mode-title">¿Cómo deseas trabajar hoy?</h2>
+                <p class="welcome-mode-subtitle">Elige el recorrido automático guiado o explora libremente todas las herramientas.</p>
+            </div>
+        </div>
+        <div class="welcome-mode-options">
+            <button type="button" id="choose-guided-mode-btn" class="welcome-option-card option-guided">
+                <span class="welcome-option-badge">Recomendado · 17 pasos</span>
+                <strong>🎯 Plan de Trabajo Guiado</strong>
+                <span>Recorre automáticamente las <strong>11 resoluciones</strong> (7 mayores y 4 menores) una por una en partitura y mástil, aplicándolas paso a paso en standards reales de Blues, Swing, Modal, Bossa y Bebop.</span>
+            </button>
+            <button type="button" id="choose-free-mode-btn" class="welcome-option-card option-free">
+                <span class="welcome-option-badge">Práctica abierta</span>
+                <strong>🎸 Modo Libre</strong>
+                <span>Accede directamente a las resoluciones, frases aleatorias, progresiones de 100 standards y herramientas de improvisación a tu propio ritmo.</span>
+            </button>
         </div>
     </div>
 

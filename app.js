@@ -3,12 +3,23 @@ const App = {
     state: {
         synth: null,
         chordSynth: null,
+        bassSynth: null,
+        clickSynth: null,
         currentTimbre: 'guitar',
+        masterVolume: 85,
         isPlaying: false,
         isLooping: false,
         playBackingChord: true,
+        useWalkingBass: true,
+        useCountIn: true,
+        useCallResponse: false,
+        useSpeedTrainer: false,
+        speedTrainerLoops: 0,
         usePivotArpeggio: true,
         useMelodicElaborations: true,
+        guidedModeActive: false,
+        guidedStepIndex: 0,
+        activeProgressionFretBarIdx: -1,
         randomSequence: [],
         selectedResolutions: [],
         activeResolutionId: 'major-0',
@@ -32,7 +43,11 @@ const App = {
         tutorialActive: false,
         tutorialStepIndex: 0,
         transportEvents: [],
-        favorites: []
+        favorites: [],
+        theme: 'light',
+        studyPlanCompleted: [],
+        iosAudioUnlocked: false,
+        iosSilentAudioEl: null
     },
 
     data: {
@@ -253,15 +268,112 @@ const App = {
                 { id: 'georgiaOnMyMind', name: 'Georgia on My Mind (Balada — 8c)', key: 'F', bpm: 66, chords: '0:maj7 4:7 9:m7 5:m7 0:maj7 9:7 2:m7 7:7' },
                 { id: 'lullabyOfBirdland', name: 'Lullaby of Birdland (8c)', key: 'F', bpm: 144, chords: '0:m7 2:m7b5 7:7 0:m7 8:maj7 2:m7b5 7:7 0:m7' }
             ]
-        }
+        },
+        // Plan de Trabajo Guiado (6 fases progresivas aplicadas al repertorio real)
+        studyPlan: [
+            {
+                id: 'phase-1',
+                phase: 'Fase 1 · Fundamentos',
+                title: 'Resoluciones Mayores Base (#2 y b3)',
+                goal: 'Asimilar el cromatismo #2 → 3 → 1 y la caída b3 → 2 → 1 en posición grave (8vb) y octava arriba (+8va).',
+                focusResIds: ['major-0', 'major-1'],
+                resLabel: 'Res. de #2 (#2-3-1) y Res. de b3 (b3-2-1)',
+                style: 'blues',
+                standardId: 'blues12',
+                standardLabel: 'Blues 12 Compases (Bb)',
+                practiceKey: 'A#',
+                practiceScale: 'BluesMajor',
+                studyBpm: 96,
+                octave: 3
+            },
+            {
+                id: 'phase-2',
+                phase: 'Fase 2 · Blue Note',
+                title: 'Tensión de 4ª y b5 (4 y b5)',
+                goal: 'Incorporar la blue note (b5) y la 4ª justa resolviendo sobre acordes dominantes con enlaces suaves.',
+                focusResIds: ['major-2', 'major-4'],
+                resLabel: 'Res. de 4ta (4-#2-3-1) y Res. de b5 (b5-4-#2-3-1)',
+                style: 'blues',
+                standardId: 'blueMonk',
+                standardLabel: 'Blue Monk (Thelonious Monk — Bb)',
+                practiceKey: 'A#',
+                practiceScale: 'Mixolydian',
+                studyBpm: 108,
+                octave: 3
+            },
+            {
+                id: 'phase-3',
+                phase: 'Fase 3 · Swing II–V–I',
+                title: 'Resoluciones desde b7 (v1, v2) y #4',
+                goal: 'Conectar dominantes V7 hacia Imaj7 usando el descenso desde la b7 hacia la 5ª y la línea cromática #4.',
+                focusResIds: ['major-5', 'major-6', 'major-3'],
+                resLabel: 'Res. de b7 (v1/v2) y Res. de #4',
+                style: 'swing',
+                standardId: 'autumnLeaves',
+                standardLabel: 'Autumn Leaves (G)',
+                practiceKey: 'G',
+                practiceScale: 'Major',
+                studyBpm: 126,
+                octave: 4
+            },
+            {
+                id: 'phase-4',
+                phase: 'Fase 4 · Lenguaje Menor',
+                title: 'Resoluciones Menores (2 y b5)',
+                goal: 'Articular acordes m7 con tensión de 2ª mayor y tritono hacia b3 en dos octavas del mástil.',
+                focusResIds: ['minor-0', 'minor-1'],
+                resLabel: 'Res. de 2da (2-b3-1) y Res. de b5 (b5-5-b3)',
+                style: 'modal',
+                standardId: 'soWhat',
+                standardLabel: 'So What (Miles Davis — Dm)',
+                practiceKey: 'D',
+                practiceScale: 'Dorian',
+                studyBpm: 118,
+                octave: 3
+            },
+            {
+                id: 'phase-5',
+                phase: 'Fase 5 · Bossa Nova',
+                title: 'Resoluciones Menores (b7 y 6)',
+                goal: 'Unir acordes menores (Cm7, Fm7) con el II–V–I mayor en Db cuidando la conducción de voces de 1–2 semitonos.',
+                focusResIds: ['minor-2', 'minor-3'],
+                resLabel: 'Res. de b7 (b7-6-5-b3) y Res. de 6ta (6-b7-b3)',
+                style: 'bossa',
+                standardId: 'blueBossa',
+                standardLabel: 'Blue Bossa (Kenny Dorham — Cm)',
+                practiceKey: 'C',
+                practiceScale: 'Minor',
+                studyBpm: 124,
+                octave: 4
+            },
+            {
+                id: 'phase-6',
+                phase: 'Fase 6 · Integración',
+                title: 'Solo Completo: Resoluciones + Aproximaciones + Pivote',
+                goal: 'Equilibrar un solo jazz-blues alternando todas las resoluciones con aproximaciones métricas (1–5 notas) y arpegios pivote.',
+                focusResIds: null,
+                resLabel: 'Todas las Resoluciones + Aproximaciones y Pivote',
+                style: 'blues',
+                standardId: 'billiesBounce',
+                standardLabel: "Billie's Bounce (Charlie Parker — F)",
+                practiceKey: 'F',
+                practiceScale: 'Mixolydian',
+                studyBpm: 148,
+                octave: 4
+            }
+        ]
     },
 
     elements: {},
 
     init: function () {
+        this.registerServiceWorker();
+        this.setupIOSAudioUnlock();
         this.initSplashScreen();
         this.cacheElements();
+        this.initTheme();
         this.loadFavoritesFromStorage();
+        this.loadStudyPlanProgress();
         this.bindEvents();
         this.updateRootNoteSelector('C');
         this.populateStandardsForStyle('blues');
@@ -273,12 +385,22 @@ const App = {
         this.focusWorkflowSection('resolutions');
         this.updateUI();
         this.renderFavoritesUI();
+        this.renderStudyPlanUI();
+    },
+
+    registerServiceWorker: function () {
+        try {
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
+        } catch { /* ignorar en file:// */ }
     },
 
     initSplashScreen: function () {
         const splash = document.getElementById('splash-screen');
         if (!splash) {
             document.body.classList.remove('splash-active');
+            this.openWelcomeModal();
             return;
         }
 
@@ -290,6 +412,7 @@ const App = {
             document.body.classList.remove('splash-active');
             setTimeout(() => {
                 splash.remove();
+                this.openWelcomeModal();
             }, 780);
         };
 
@@ -297,6 +420,7 @@ const App = {
         const timerId = setTimeout(dismissSplash, 4800);
 
         splash.addEventListener('click', () => {
+            this.unlockIOSAudio();
             clearTimeout(timerId);
             dismissSplash();
         });
@@ -312,10 +436,17 @@ const App = {
             numNotesSelect: document.getElementById('numNotesSelect'),
             bpmInput: document.getElementById('bpm'),
             bpmValue: document.getElementById('bpmValue'),
+            volumeRange: document.getElementById('volumeRange'),
+            volumeValue: document.getElementById('volumeValue'),
             rhythmSelector: document.getElementById('rhythm'),
             timbreSelect: document.getElementById('timbreSelect'),
             loopToggleButton: document.getElementById('loopToggleButton'),
             chordToggleButton: document.getElementById('chordToggleButton'),
+            walkingBassToggleButton: document.getElementById('walkingBassToggleButton'),
+            countInToggleButton: document.getElementById('countInToggleButton'),
+            callResponseToggleButton: document.getElementById('callResponseToggleButton'),
+            speedTrainerToggleButton: document.getElementById('speedTrainerToggleButton'),
+            playbackStatusBanner: document.getElementById('playback-status-banner'),
             pivotToggleButton: document.getElementById('pivotToggleButton'),
             elaborationsToggleButton: document.getElementById('elaborationsToggleButton'),
             generateButton: document.getElementById('generate-sequence-button'),
@@ -359,8 +490,31 @@ const App = {
             stopProgressionButton: document.getElementById('stop-progression-button'),
             progressionBarsGrid: document.getElementById('progression-bars-grid'),
             progressionStaffContainer: document.getElementById('progression-staff-container'),
+            progressionFretboardLabel: document.getElementById('progression-fretboard-label'),
+            progressionFretboardContainer: document.getElementById('progression-fretboard-container'),
+            progressionTabContainer: document.getElementById('progression-tab-container'),
             exportProgressionJpegButton: document.getElementById('export-progression-jpeg-button'),
             exportProgressionPdfButton: document.getElementById('export-progression-pdf-button'),
+            welcomeModeBackdrop: document.getElementById('welcome-mode-backdrop'),
+            welcomeModeModal: document.getElementById('welcome-mode-modal'),
+            chooseGuidedModeBtn: document.getElementById('choose-guided-mode-btn'),
+            chooseFreeModeBtn: document.getElementById('choose-free-mode-btn'),
+            guidedSessionBar: document.getElementById('guided-session-bar'),
+            guidedStepBadge: document.getElementById('guided-step-badge'),
+            guidedStepTitle: document.getElementById('guided-step-title'),
+            guidedStepDesc: document.getElementById('guided-step-desc'),
+            guidedProgressFill: document.getElementById('guided-progress-fill'),
+            guidedPrevBtn: document.getElementById('guided-prev-btn'),
+            guidedPlayBtn: document.getElementById('guided-play-btn'),
+            guidedNextBtn: document.getElementById('guided-next-btn'),
+            guidedExitBtn: document.getElementById('guided-exit-btn'),
+            themeToggleButton: document.getElementById('theme-toggle-button'),
+            openStudyPlanButton: document.getElementById('open-study-plan-button'),
+            studyPlanPanel: document.getElementById('study-plan-panel'),
+            studyPlanGrid: document.getElementById('study-plan-grid'),
+            studyPlanProgressBadge: document.getElementById('study-plan-progress-badge'),
+            studyPlanProgressFill: document.getElementById('study-plan-progress-fill'),
+            resetStudyPlanButton: document.getElementById('reset-study-plan-button'),
             collapseUnusedButton: document.getElementById('collapse-unused-button'),
             expandAllButton: document.getElementById('expand-all-button'),
             startTutorialButton: document.getElementById('start-tutorial-button'),
@@ -447,7 +601,75 @@ const App = {
             this.stopPlayback();
         });
 
-        // Botones globales de minimizar inactivas / expandir todo / tutorial
+        if (el.volumeRange) {
+            el.volumeRange.addEventListener('input', () => {
+                const vol = parseInt(el.volumeRange.value, 10);
+                this.applyMasterVolume(Number.isNaN(vol) ? 85 : vol);
+            });
+        }
+
+        // Modal de bienvenida (Modo Guiado vs. Modo Libre) y Barra Guiada Automática
+        if (el.chooseGuidedModeBtn) {
+            el.chooseGuidedModeBtn.addEventListener('click', () => {
+                this.unlockIOSAudio();
+                this.closeWelcomeModal();
+                this.startGuidedMode();
+            });
+        }
+        if (el.chooseFreeModeBtn) {
+            el.chooseFreeModeBtn.addEventListener('click', () => {
+                this.unlockIOSAudio();
+                this.closeWelcomeModal();
+                this.focusWorkflowSection('resolutions');
+            });
+        }
+        if (el.guidedPrevBtn) {
+            el.guidedPrevBtn.addEventListener('click', () => this.prevGuidedStep());
+        }
+        if (el.guidedPlayBtn) {
+            el.guidedPlayBtn.addEventListener('click', () => this.playCurrentGuidedStep());
+        }
+        if (el.guidedNextBtn) {
+            el.guidedNextBtn.addEventListener('click', () => this.nextGuidedStep());
+        }
+        if (el.guidedExitBtn) {
+            el.guidedExitBtn.addEventListener('click', () => this.exitGuidedMode());
+        }
+
+        // Nuevos controles de práctica avanzada (Walking Bass, Cuenta Previa, Pregunta/Respuesta, Acelerador)
+        if (el.walkingBassToggleButton) {
+            el.walkingBassToggleButton.addEventListener('click', () => this.toggleWalkingBass());
+        }
+        if (el.countInToggleButton) {
+            el.countInToggleButton.addEventListener('click', () => this.toggleCountIn());
+        }
+        if (el.callResponseToggleButton) {
+            el.callResponseToggleButton.addEventListener('click', () => this.toggleCallResponse());
+        }
+        if (el.speedTrainerToggleButton) {
+            el.speedTrainerToggleButton.addEventListener('click', () => this.toggleSpeedTrainer());
+        }
+
+        // Botones globales de tema, plan de trabajo, minimizar inactivas / expandir todo / tutorial
+        if (el.themeToggleButton) {
+            el.themeToggleButton.addEventListener('click', () => this.toggleTheme());
+        }
+        if (el.openStudyPlanButton) {
+            el.openStudyPlanButton.addEventListener('click', () => {
+                this.focusWorkflowSection('study-plan');
+                if (el.studyPlanPanel) {
+                    el.studyPlanPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        }
+        if (el.resetStudyPlanButton) {
+            el.resetStudyPlanButton.addEventListener('click', () => {
+                this.state.studyPlanCompleted = [];
+                this.persistStudyPlanProgress();
+                this.renderStudyPlanUI();
+                this.showMessage('Progreso del plan de trabajo reiniciado.', 'info');
+            });
+        }
         el.collapseUnusedButton.addEventListener('click', () => this.collapseUnusedPanels());
         el.expandAllButton.addEventListener('click', () => this.expandAllPanels());
         el.startTutorialButton.addEventListener('click', () => this.startTutorial());
@@ -598,14 +820,121 @@ const App = {
     },
 
     // =========================================================================
-    // MOTOR DE AUDIO (Tone.js con Tone.Transport)
+    // MOTOR DE AUDIO (Tone.js con Tone.Transport + Compatibilidad total iPhone/iOS)
     // =========================================================================
+    // En iPhone (iOS Safari/Chrome/WebView):
+    // 1. Web Audio API queda silenciado por defecto si el botón físico de silencio está activo (modo "ambient").
+    //    Usamos navigator.audioSession.type = 'playback' (iOS 17+) y un <audio> WAV silencioso en memoria
+    //    disparado en el gesto del usuario para forzar la sesión de audio a "playback" en todos los iOS.
+    // 2. AudioContext entra en estado 'suspended' o 'interrupted' al bloquear pantalla o cambiar de app;
+    //    se reactiva de forma síncrona en cada gesto táctil y al volver a primer plano.
+    getSilentWavDataUri: function () {
+        // WAV PCM mono 8kHz silencioso (44 bytes de cabecera + 8 bytes de silencio)
+        return 'data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhDgAAAAAAAAAAAAAAAAAAAAAA';
+    },
+
+    unlockIOSAudio: function () {
+        // 1) Forzar categoría de sesión de audio 'playback' en iOS 17+ (suena incluso con el interruptor de silencio)
+        try {
+            if (typeof navigator !== 'undefined' && navigator.audioSession && navigator.audioSession.type !== 'playback') {
+                navigator.audioSession.type = 'playback';
+            }
+        } catch { /* ignorar si el navegador no soporta audioSession */ }
+
+        // 2) Disparar un elemento HTML5 <audio> silencioso en gesto de usuario (activa canal de audio en todos los iPhone)
+        try {
+            if (!this.state.iosSilentAudioEl) {
+                const audioEl = document.createElement('audio');
+                audioEl.setAttribute('playsinline', '');
+                audioEl.setAttribute('webkit-playsinline', '');
+                audioEl.setAttribute('x-webkit-airplay', 'deny');
+                audioEl.preload = 'auto';
+                audioEl.volume = 0.01;
+                audioEl.src = this.getSilentWavDataUri();
+                this.state.iosSilentAudioEl = audioEl;
+            }
+            const audioEl = this.state.iosSilentAudioEl;
+            if (audioEl && audioEl.paused) {
+                const playPromise = audioEl.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {});
+                }
+            }
+        } catch { /* ignorar restricciones previas al gesto */ }
+
+        // 3) Desbloquear AudioContext de Tone.js de forma síncrona (incluye estado 'interrupted' exclusivo de iOS)
+        if (typeof Tone !== 'undefined') {
+            try {
+                const rawCtx = Tone.context && (Tone.context.rawContext || Tone.context._context);
+                if (rawCtx && rawCtx.state !== 'running') {
+                    const resumePromise = rawCtx.resume();
+                    if (resumePromise && typeof resumePromise.catch === 'function') {
+                        resumePromise.catch(() => {});
+                    }
+                }
+                if (Tone.context && Tone.context.state !== 'running') {
+                    const startPromise = Tone.start();
+                    if (startPromise && typeof startPromise.catch === 'function') {
+                        startPromise.catch(() => {});
+                    }
+                }
+                // Reproducir un buffer de 1 muestra silenciosa directamente en Web Audio para despertar el hardware de iOS
+                if (rawCtx && !this.state.iosAudioUnlocked) {
+                    const buffer = rawCtx.createBuffer(1, 1, rawCtx.sampleRate || 44100);
+                    const source = rawCtx.createBufferSource();
+                    source.buffer = buffer;
+                    source.connect(rawCtx.destination);
+                    if (typeof source.start === 'function') {
+                        source.start(0);
+                    }
+                    this.state.iosAudioUnlocked = true;
+                }
+            } catch { /* se reintentará en el siguiente gesto */ }
+        }
+    },
+
+    setupIOSAudioUnlock: function () {
+        const handleGestureUnlock = () => {
+            const rawCtx = typeof Tone !== 'undefined' && Tone.context
+                ? (Tone.context.rawContext || Tone.context._context)
+                : null;
+            const needsUnlock = !this.state.iosAudioUnlocked || !rawCtx || rawCtx.state !== 'running';
+            if (needsUnlock) {
+                this.unlockIOSAudio();
+            }
+        };
+
+        ['touchstart', 'touchend', 'pointerdown', 'click'].forEach((evt) => {
+            document.addEventListener(evt, handleGestureUnlock, { passive: true, capture: true });
+        });
+
+        // Recuperar el audio automáticamente si el usuario bloquea el iPhone o cambia de app ('interrupted')
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                this.state.iosAudioUnlocked = false;
+                if (typeof Tone !== 'undefined' && Tone.context) {
+                    const rawCtx = Tone.context.rawContext || Tone.context._context;
+                    if (rawCtx && rawCtx.state !== 'running') {
+                        rawCtx.resume().catch(() => {});
+                    }
+                }
+            }
+        });
+    },
+
     initTone: async function () {
         if (typeof Tone === 'undefined') {
             this.showMessage('Tone.js no está disponible.', 'error');
             return false;
         }
         try {
+            // Desbloqueo síncrono para iOS antes de cualquier await
+            this.unlockIOSAudio();
+
+            const rawCtx = Tone.context && (Tone.context.rawContext || Tone.context._context);
+            if (rawCtx && rawCtx.state !== 'running') {
+                await rawCtx.resume();
+            }
             if (Tone.context.state !== 'running') {
                 await Tone.start();
             }
@@ -619,11 +948,47 @@ const App = {
                 }).toDestination();
                 this.state.chordSynth.volume.value = -16;
             }
+            if (!this.state.bassSynth) {
+                this.state.bassSynth = new Tone.Synth({
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.015, decay: 0.28, sustain: 0.28, release: 0.35 }
+                }).toDestination();
+                this.state.bassSynth.volume.value = -8;
+            }
+            if (!this.state.clickSynth) {
+                this.state.clickSynth = new Tone.Synth({
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.002, decay: 0.045, sustain: 0, release: 0.03 }
+                }).toDestination();
+                this.state.clickSynth.volume.value = -9;
+            }
+            this.applyMasterVolume(this.state.masterVolume);
             return true;
         } catch (error) {
             console.error('Error initializing Tone.js:', error);
             this.showMessage('Ocurrió un error al inicializar el audio.', 'error');
             return false;
+        }
+    },
+
+    applyMasterVolume: function (percent) {
+        const clamped = Math.max(0, Math.min(100, percent));
+        this.state.masterVolume = clamped;
+        if (this.elements.volumeRange) {
+            this.elements.volumeRange.value = String(clamped);
+        }
+        if (this.elements.volumeValue) {
+            this.elements.volumeValue.textContent = `${clamped}%`;
+        }
+        if (typeof Tone !== 'undefined' && Tone.Destination) {
+            if (clamped === 0) {
+                Tone.Destination.mute = true;
+            } else {
+                Tone.Destination.mute = false;
+                // Curva logarítmica suave en decibeles (-36 dB a +2 dB) con rampa anti-clics
+                const db = 20 * Math.log10(clamped / 100) + 2;
+                Tone.Destination.volume.rampTo(Math.max(-36, Math.min(2, db)), 0.06);
+            }
         }
     },
 
@@ -703,6 +1068,92 @@ const App = {
         btn.classList.toggle('selected', this.state.playBackingChord);
         btn.setAttribute('aria-pressed', String(this.state.playBackingChord));
         btn.textContent = `Acorde Base (7ª): ${this.state.playBackingChord ? 'ON' : 'OFF'}`;
+    },
+
+    toggleWalkingBass: function () {
+        this.state.useWalkingBass = !this.state.useWalkingBass;
+        const btn = this.elements.walkingBassToggleButton;
+        if (!btn) return;
+        btn.classList.toggle('selected', this.state.useWalkingBass);
+        btn.setAttribute('aria-pressed', String(this.state.useWalkingBass));
+        btn.textContent = `Walking Bass: ${this.state.useWalkingBass ? 'ON' : 'OFF'}`;
+    },
+
+    toggleCountIn: function () {
+        this.state.useCountIn = !this.state.useCountIn;
+        const btn = this.elements.countInToggleButton;
+        if (!btn) return;
+        btn.classList.toggle('selected', this.state.useCountIn);
+        btn.setAttribute('aria-pressed', String(this.state.useCountIn));
+        btn.textContent = `Cuenta Previa (4): ${this.state.useCountIn ? 'ON' : 'OFF'}`;
+    },
+
+    toggleCallResponse: function () {
+        this.state.useCallResponse = !this.state.useCallResponse;
+        const btn = this.elements.callResponseToggleButton;
+        if (!btn) return;
+        btn.classList.toggle('selected', this.state.useCallResponse);
+        btn.setAttribute('aria-pressed', String(this.state.useCallResponse));
+        btn.textContent = `Pregunta/Respuesta: ${this.state.useCallResponse ? 'ON' : 'OFF'}`;
+    },
+
+    toggleSpeedTrainer: function () {
+        this.state.useSpeedTrainer = !this.state.useSpeedTrainer;
+        this.state.speedTrainerLoops = 0;
+        const btn = this.elements.speedTrainerToggleButton;
+        if (!btn) return;
+        btn.classList.toggle('selected', this.state.useSpeedTrainer);
+        btn.setAttribute('aria-pressed', String(this.state.useSpeedTrainer));
+        btn.textContent = `Acelerador (+5 BPM): ${this.state.useSpeedTrainer ? 'ON' : 'OFF'}`;
+        if (this.state.useSpeedTrainer && !this.state.isLooping) {
+            this.toggleLoop();
+            this.showMessage('Bucle activado automáticamente para el Acelerador (+5 BPM cada 2 vueltas).', 'info');
+        }
+    },
+
+    setPlaybackStatusBanner: function (text, mode = '') {
+        const banner = this.elements.playbackStatusBanner;
+        if (!banner) return;
+        if (!text) {
+            banner.classList.add('hidden');
+            banner.classList.remove('status-countin', 'status-response');
+            banner.textContent = '';
+            return;
+        }
+        banner.textContent = text;
+        banner.classList.remove('hidden', 'status-countin', 'status-response');
+        if (mode === 'countin') banner.classList.add('status-countin');
+        if (mode === 'response') banner.classList.add('status-response');
+    },
+
+    // Genera 4 negras de Walking Bass (octava 2) para un compás de 4/4 con aproximación cromática al siguiente acorde
+    buildWalkingBassMidisForBar: function (rootCanonical, quality, nextRootCanonical = null) {
+        const rootIdx = this.data.chromaticNotesCanonical.indexOf(rootCanonical || 'C');
+        let rootMidi = 36 + rootIdx; // C2..B2 (rango natural de contrabajo / guitarra grave)
+        if (rootMidi > 45) rootMidi -= 12; // Mantener grave (E1..A2)
+        if (rootMidi < 36) rootMidi += 12;
+
+        const isMinor = ['m7', 'm7b5', 'dim7'].includes(quality);
+        const isDim = quality === 'm7b5' || quality === 'dim7';
+        const thirdSemi = isMinor ? 3 : 4;
+        const fifthSemi = isDim ? 6 : 7;
+
+        const beat1 = rootMidi;
+        const beat2 = rootMidi + thirdSemi;
+        const beat3 = rootMidi + fifthSemi;
+
+        let beat4 = rootMidi + (isMinor ? 10 : 9);
+        if (nextRootCanonical) {
+            const nextIdx = this.data.chromaticNotesCanonical.indexOf(nextRootCanonical);
+            let nextRootMidi = 36 + nextIdx;
+            if (nextRootMidi > 45) nextRootMidi -= 12;
+            if (nextRootMidi < 36) nextRootMidi += 12;
+            // Aproximación cromática de 1 semitono (desde abajo o desde arriba según cercanía al beat 3)
+            const below = nextRootMidi - 1;
+            const above = nextRootMidi + 1;
+            beat4 = Math.abs(beat3 - below) <= Math.abs(beat3 - above) ? below : above;
+        }
+        return [beat1, beat2, beat3, beat4];
     },
 
     togglePivotArpeggio: function () {
@@ -2270,6 +2721,7 @@ const App = {
         await this.scheduleSequencePlayback(notesInfo, {
             isMinorContext: resolution.type === 'minor',
             allowLoop: false,
+            skipCountIn: true,
             onStepHighlight: (idx, active) => {
                 if (formulaEls[idx]) formulaEls[idx].classList.toggle('playing-note', active);
                 if (noteNameEls[idx]) noteNameEls[idx].classList.toggle('playing-note', active);
@@ -2289,7 +2741,7 @@ const App = {
         });
     },
 
-    playCombinedSequence: async function () {
+    playCombinedSequence: async function (isLoopRestart = false) {
         const entries = this.getCombinedSequenceEntries();
         if (entries.length === 0) {
             this.showMessage('No hay secuencia para reproducir.', 'error');
@@ -2305,7 +2757,8 @@ const App = {
         await this.scheduleSequencePlayback(entries, {
             isMinorContext: chordInfo.isMinor,
             allowLoop: this.state.isLooping,
-            onLoopRestart: () => this.playCombinedSequence(),
+            skipCountIn: isLoopRestart,
+            onLoopRestart: () => this.playCombinedSequence(true),
             onStepHighlight: (idx, active) => {
                 if (badgeEls[idx]) {
                     badgeEls[idx].classList.toggle('playing', active);
@@ -2832,10 +3285,17 @@ const App = {
         }
     },
 
-    generateProgression: function () {
+    generateProgression: function (options = {}) {
         this.stopPlayback();
         const standard = this.getSelectedStandard();
-        this.applyStandardBpm(standard);
+        if (options.customBpm) {
+            this.applyStandardBpm({ bpm: options.customBpm });
+        } else {
+            this.applyStandardBpm(standard);
+        }
+        const focusResolutionIds = Array.isArray(options.focusResolutionIds) && options.focusResolutionIds.length > 0
+            ? options.focusResolutionIds
+            : null;
         const densitySetting = this.elements.progressionDensity.value || 'random';
         const template = this.parseProgressionChords(standard.chords);
 
@@ -2918,10 +3378,14 @@ const App = {
 
             let chosenRes = null;
             if (useResolutionPlan[barIdx]) {
-                // Seleccionar resolución priorizando MÁXIMA VARIEDAD (evitar repetir las últimas 2 y equilibrar usos)
+                // Seleccionar resolución priorizando MÁXIMA VARIEDAD (o las resoluciones foco si viene del Plan de Trabajo)
                 const fullPool = isMinor ? this.data.resolutionsMinor : this.data.resolutionsMajor;
-                let resPool = fullPool.filter(r => r.formula.length <= targetNotesPerBar);
-                if (resPool.length === 0) resPool = fullPool;
+                const focusedPool = focusResolutionIds
+                    ? fullPool.filter(r => focusResolutionIds.includes(r.id))
+                    : [];
+                const basePool = focusedPool.length > 0 ? focusedPool : fullPool;
+                let resPool = basePool.filter(r => r.formula.length <= targetNotesPerBar);
+                if (resPool.length === 0) resPool = basePool;
 
                 const notRecent = resPool.filter(r => !recentResIds.includes(r.id));
                 const varietyPool = notRecent.length > 0 ? notRecent : resPool;
@@ -3117,6 +3581,52 @@ const App = {
             emptyText: 'Genera una progresión para ver su partitura.',
             groupByBarIndex: true
         });
+
+        // Sincronizar mástil con el primer compás (o el compás activo)
+        if (bars.length > 0) {
+            this.state.activeProgressionFretBarIdx = -1;
+            this.renderProgressionBarFretboard(bars[0]);
+        }
+    },
+
+    renderProgressionBarFretboard: function (bar, activeNoteIdxInBar = -1) {
+        const boardEl = this.elements.progressionFretboardContainer;
+        const tabEl = this.elements.progressionTabContainer;
+        const lblEl = this.elements.progressionFretboardLabel;
+        if (!boardEl || !tabEl || !bar) return;
+
+        if (this.state.activeProgressionFretBarIdx !== bar.barIndex) {
+            this.state.activeProgressionFretBarIdx = bar.barIndex;
+            const soundingNotes = bar.notes.filter(n => !n.isRest);
+            const fingerings = this.computeGuitarFingerings(soundingNotes, { allowWiderSpan: true });
+            const selected = fingerings[0];
+
+            if (lblEl) {
+                lblEl.textContent = `Mástil Sincronizado — Compás ${bar.barIndex + 1} (${bar.chordSymbol} · ${bar.phraseDevice || bar.resolutionName})`;
+            }
+
+            if (!selected) {
+                boardEl.innerHTML = '<p class="empty-hint" style="padding:0.75rem;">Compás fuera de rango en esta octava.</p>';
+                tabEl.textContent = '';
+                return;
+            }
+            boardEl.innerHTML = this.renderFretboardSVG(selected);
+            tabEl.textContent = this.renderGuitarTab(selected);
+            boardEl.querySelectorAll('.fret-dot-group').forEach(group => {
+                group.addEventListener('click', () => {
+                    const midi = parseInt(group.getAttribute('data-midi'), 10);
+                    if (!Number.isNaN(midi)) this.playSingleMidiNote(midi);
+                });
+            });
+        }
+
+        // Iluminar en tiempo real la nota activa del compás en el mástil
+        boardEl.querySelectorAll('.fret-dot-group.playing-svg').forEach(el => el.classList.remove('playing-svg'));
+        if (activeNoteIdxInBar >= 0 && bar.notes[activeNoteIdxInBar] && !bar.notes[activeNoteIdxInBar].isRest) {
+            const activeMidi = bar.notes[activeNoteIdxInBar].midi;
+            const dot = boardEl.querySelector(`.fret-dot-group[data-midi="${activeMidi}"]`);
+            if (dot) dot.classList.add('playing-svg');
+        }
     },
 
     // Mantiene visible la nota activa tanto en scroll horizontal del contenedor como en vertical (sistemas de 4 compases)
@@ -3135,7 +3645,8 @@ const App = {
         const barCard = this.elements.progressionBarsGrid.querySelector(`.progression-bar-card[data-bar-index="${bar.barIndex}"]`);
         const globalOffset = bar._globalOffset ?? 0;
 
-        // Mostrar inmediatamente el compás seleccionado en la partitura antes de sonar
+        // Mostrar inmediatamente el compás seleccionado en la partitura y en el mástil sincronizado
+        this.renderProgressionBarFretboard(bar, -1);
         const firstNoteEl = this.elements.progressionStaffContainer.querySelector(`.vf-stavenote[data-note-index="${globalOffset}"]`);
         if (firstNoteEl) {
             this.revealActiveStaffNote(this.elements.progressionStaffContainer, firstNoteEl);
@@ -3145,8 +3656,10 @@ const App = {
             customChords: [{ startIndex: 0, noteCount: bar.notes.length, rootCanonical: bar.rootCanonical, quality: bar.quality || (bar.isMinor ? 'm7' : '7') }],
             enforce44Bars: true,
             allowLoop: false,
+            skipCountIn: true,
             onStepHighlight: (idx, active) => {
                 if (barCard) barCard.classList.toggle('playing-bar', active);
+                if (active) this.renderProgressionBarFretboard(bar, idx);
                 const staffEl = this.elements.progressionStaffContainer.querySelector(`.vf-stavenote[data-note-index="${globalOffset + idx}"]`);
                 if (staffEl) {
                     staffEl.classList.toggle('playing-svg', active);
@@ -3158,7 +3671,7 @@ const App = {
         });
     },
 
-    playProgression: async function () {
+    playProgression: async function (isLoopRestart = false) {
         if (this.state.progressionBars.length === 0) {
             this.generateProgression();
         }
@@ -3169,12 +3682,14 @@ const App = {
         const customChords = [];
         let offset = 0;
 
-        bars.forEach(bar => {
+        bars.forEach((bar, bIdx) => {
             if (bar.notes.length === 0) return;
             customChords.push({
                 startIndex: offset,
                 noteCount: bar.notes.length,
+                barIndex: bar.barIndex,
                 rootCanonical: bar.rootCanonical,
+                nextRootCanonical: bars[(bIdx + 1) % bars.length]?.rootCanonical || bar.rootCanonical,
                 quality: bar.quality || (bar.isMinor ? 'm7' : '7')
             });
             allNotes.push(...bar.notes);
@@ -3186,13 +3701,20 @@ const App = {
         await this.scheduleSequencePlayback(allNotes, {
             customChords,
             enforce44Bars: true,
+            allowCallResponse: true,
+            skipCountIn: isLoopRestart,
             allowLoop: this.state.isLooping,
-            onLoopRestart: () => this.playProgression(),
+            onLoopRestart: () => this.playProgression(true),
             onStepHighlight: (idx, active) => {
                 const note = allNotes[idx];
                 if (note && note.barIndex !== undefined) {
+                    const bar = bars[note.barIndex];
                     const barCard = this.elements.progressionBarsGrid.querySelector(`.progression-bar-card[data-bar-index="${note.barIndex}"]`);
                     if (barCard) barCard.classList.toggle('playing-bar', active);
+                    if (active && bar) {
+                        const localIdx = idx - (bar._globalOffset ?? 0);
+                        this.renderProgressionBarFretboard(bar, localIdx);
+                    }
                 }
                 const staffEl = this.elements.progressionStaffContainer.querySelector(`.vf-stavenote[data-note-index="${idx}"]`);
                 if (staffEl) {
@@ -3263,40 +3785,125 @@ const App = {
         Tone.Transport.position = 0;
         Tone.Transport.bpm.value = bpm;
 
+        // Pequeño margen inicial (0.06s) + Cuenta Previa de 4 clics (si está activa)
+        const baseLeadIn = 0.06;
+        const doCountIn = this.state.useCountIn && !options.skipCountIn;
+        const countInDur = doCountIn ? beatSec * 4 : 0;
+        const leadIn = baseLeadIn + countInDur;
+
+        if (doCountIn) {
+            for (let beat = 0; beat < 4; beat++) {
+                const clickTime = baseLeadIn + beat * beatSec;
+                // Acentuar tiempos 2 y 4 (estilo jazz)
+                const clickFreq = (beat === 1 || beat === 3) ? 1320 : 880;
+                const clickId = Tone.Transport.scheduleOnce((time) => {
+                    if (this.state.clickSynth) {
+                        this.state.clickSynth.triggerAttackRelease(clickFreq, 0.04, time);
+                    }
+                    Tone.Draw.schedule(() => {
+                        if (this.state.isPlaying) {
+                            this.setPlaybackStatusBanner(`Cuenta previa: ${beat + 1} / 4`, 'countin');
+                        }
+                    }, time);
+                }, clickTime);
+                this.state.transportEvents.push(clickId);
+            }
+            const clearCountInId = Tone.Transport.scheduleOnce((time) => {
+                Tone.Draw.schedule(() => {
+                    if (this.state.isPlaying) this.setPlaybackStatusBanner('');
+                }, time);
+            }, leadIn);
+            this.state.transportEvents.push(clearCountInId);
+        }
+
+        // Programar Acordes Base + Walking Bass (4 negras por compás)
         if (options.customChords && options.customChords.length > 0) {
-            options.customChords.forEach(chordSpan => {
+            options.customChords.forEach((chordSpan, spanIdx) => {
                 const startT = chordSpan._startTime !== undefined ? chordSpan._startTime : (steps[chordSpan.startIndex]?.time || 0);
                 const spanDur = chordSpan._duration !== undefined ? chordSpan._duration : barSec44;
                 const chordId = Tone.Transport.scheduleOnce((time) => {
                     this.triggerChordForRoot(time, spanDur, chordSpan.rootCanonical, chordSpan.quality || chordSpan.isMinor);
-                }, 0.02 + startT);
+                }, leadIn + startT);
                 this.state.transportEvents.push(chordId);
+
+                // Walking Bass (4 negras por compás con aproximación cromática al siguiente acorde)
+                if (this.state.useWalkingBass) {
+                    const nextRoot = chordSpan.nextRootCanonical || options.customChords[(spanIdx + 1) % options.customChords.length]?.rootCanonical || chordSpan.rootCanonical;
+                    const bassLine = this.buildWalkingBassMidisForBar(chordSpan.rootCanonical, chordSpan.quality || (chordSpan.isMinor ? 'm7' : '7'), nextRoot);
+                    const numBarsInSpan = Math.max(1, Math.round(spanDur / barSec44));
+                    for (let b = 0; b < numBarsInSpan; b++) {
+                        bassLine.forEach((bassMidi, beatIdx) => {
+                            const bassTime = leadIn + startT + (b * 4 + beatIdx) * beatSec;
+                            const bassId = Tone.Transport.scheduleOnce((time) => {
+                                if (this.state.bassSynth) {
+                                    this.state.bassSynth.triggerAttackRelease(Tone.Midi(bassMidi).toFrequency(), beatSec * 0.85, time);
+                                }
+                            }, bassTime);
+                            this.state.transportEvents.push(bassId);
+                        });
+                    }
+                }
             });
         } else {
             const chordEventId = Tone.Transport.scheduleOnce((time) => {
                 this.triggerBackingChord(time, totalDuration, options.isMinorContext);
-            }, 0.02);
+            }, leadIn);
             this.state.transportEvents.push(chordEventId);
+
+            if (this.state.useWalkingBass) {
+                const rootCanonical = this.elements.rootNoteSelector.value || 'C';
+                const quality = options.isMinorContext ? 'm7' : '7';
+                const bassLine = this.buildWalkingBassMidisForBar(rootCanonical, quality, rootCanonical);
+                const totalBeats = Math.max(4, Math.ceil(totalDuration / beatSec));
+                for (let beatIdx = 0; beatIdx < totalBeats; beatIdx++) {
+                    const bassMidi = bassLine[beatIdx % 4];
+                    const bassId = Tone.Transport.scheduleOnce((time) => {
+                        if (this.state.bassSynth) {
+                            this.state.bassSynth.triggerAttackRelease(Tone.Midi(bassMidi).toFrequency(), beatSec * 0.85, time);
+                        }
+                    }, leadIn + beatIdx * beatSec);
+                    this.state.transportEvents.push(bassId);
+                }
+            }
+        }
+
+        // Modo Pregunta y Respuesta (Call & Response): 2 compases suena la melodía, 2 compases improvisa el usuario
+        const useCallResp = Boolean(options.allowCallResponse && this.state.useCallResponse);
+        if (useCallResp) {
+            document.querySelectorAll('.progression-bar-card').forEach(card => {
+                const bIdx = parseInt(card.getAttribute('data-bar-index'), 10);
+                card.classList.toggle('response-turn', Math.floor(bIdx / 2) % 2 === 1);
+            });
         }
 
         steps.forEach((step, idx) => {
             const note = notesInfo[idx];
-            const freq = note && !note.isRest ? Tone.Midi(note.midi).toFrequency() : null;
+            const isResponseBar = useCallResp && note && note.barIndex !== undefined && (Math.floor(note.barIndex / 2) % 2 === 1);
+            const freq = note && !note.isRest && !isResponseBar ? Tone.Midi(note.midi).toFrequency() : null;
 
             const noteOnId = Tone.Transport.scheduleOnce((time) => {
                 if (this.state.synth && freq !== null) {
                     this.state.synth.triggerAttackRelease(freq, Math.max(0.08, step.duration * 0.92), time);
                 }
                 Tone.Draw.schedule(() => {
-                    if (this.state.isPlaying) options.onStepHighlight(idx, true);
+                    if (this.state.isPlaying) {
+                        options.onStepHighlight(idx, true);
+                        if (useCallResp && note && note.barIndex !== undefined) {
+                            if (isResponseBar) {
+                                this.setPlaybackStatusBanner(`🎸 Tu turno (Improvisa tu respuesta — Compás ${note.barIndex + 1})`, 'response');
+                            } else {
+                                this.setPlaybackStatusBanner(`🎧 Escucha la pregunta (Compás ${note.barIndex + 1})`, '');
+                            }
+                        }
+                    }
                 }, time);
-            }, 0.02 + step.time);
+            }, leadIn + step.time);
 
             const noteOffId = Tone.Transport.scheduleOnce((time) => {
                 Tone.Draw.schedule(() => {
                     options.onStepHighlight(idx, false);
                 }, time);
-            }, 0.02 + step.time + step.duration * 0.92);
+            }, leadIn + step.time + step.duration * 0.92);
 
             this.state.transportEvents.push(noteOnId, noteOffId);
         });
@@ -3305,19 +3912,32 @@ const App = {
             Tone.Draw.schedule(() => {
                 if (!this.state.isPlaying) return;
                 if (options.allowLoop && this.state.isLooping && options.onLoopRestart) {
+                    // Acelerador automático de tempo (Speed Trainer): +5 BPM cada 2 vueltas completas
+                    if (this.state.useSpeedTrainer) {
+                        this.state.speedTrainerLoops = (this.state.speedTrainerLoops || 0) + 1;
+                        if (this.state.speedTrainerLoops % 2 === 0) {
+                            const curBpm = parseInt(this.elements.bpmInput.value, 10) || 120;
+                            const nextBpm = Math.min(240, curBpm + 5);
+                            if (nextBpm > curBpm) {
+                                this.applyStandardBpm({ bpm: nextBpm });
+                                this.showMessage(`Acelerador: subiendo a ${nextBpm} BPM.`, 'success');
+                            }
+                        }
+                    }
                     options.onLoopRestart();
                 } else {
                     this.stopPlayback();
                 }
             }, time);
-        }, 0.02 + totalDuration + 0.05);
+        }, leadIn + totalDuration + 0.05);
 
         this.state.transportEvents.push(endEventId);
-        Tone.Transport.start();
+        Tone.Transport.start('+0.02');
     },
 
     stopPlayback: function () {
         this.state.isPlaying = false;
+        this.setPlaybackStatusBanner('');
         if (typeof Tone !== 'undefined' && Tone.Transport) {
             this.state.transportEvents.forEach(id => Tone.Transport.clear(id));
             this.state.transportEvents = [];
@@ -3326,9 +3946,10 @@ const App = {
         }
         if (this.state.synth) this.state.synth.releaseAll();
         if (this.state.chordSynth) this.state.chordSynth.releaseAll();
+        if (this.state.bassSynth) this.state.bassSynth.triggerRelease();
 
-        document.querySelectorAll('.playing, .playing-note, .playing-svg, .playing-bar').forEach(el => {
-            el.classList.remove('playing', 'playing-note', 'playing-svg', 'playing-bar');
+        document.querySelectorAll('.playing, .playing-note, .playing-svg, .playing-bar, .response-turn').forEach(el => {
+            el.classList.remove('playing', 'playing-note', 'playing-svg', 'playing-bar', 'response-turn');
         });
         this.setTransportButtonsState(false);
     },
@@ -3840,6 +4461,329 @@ const App = {
         }
     },
 
+    // =========================================================================
+    // MODAL DE BIENVENIDA Y MODO GUIADO AUTOMÁTICO (17 PASOS — TODAS LAS RESOLUCIONES)
+    // =========================================================================
+    openWelcomeModal: function () {
+        if (!this.elements.welcomeModeModal || !this.elements.welcomeModeBackdrop) return;
+        this.elements.welcomeModeBackdrop.classList.remove('hidden');
+        this.elements.welcomeModeModal.classList.remove('hidden');
+    },
+
+    closeWelcomeModal: function () {
+        if (!this.elements.welcomeModeModal || !this.elements.welcomeModeBackdrop) return;
+        this.elements.welcomeModeBackdrop.classList.add('hidden');
+        this.elements.welcomeModeModal.classList.add('hidden');
+    },
+
+    // Construye automáticamente el recorrido completo garantizando las 11 resoluciones (7 mayores + 4 menores)
+    // y su aplicación inmediata en los 6 standards del Plan de Trabajo
+    getGuidedCurriculumSteps: function () {
+        const steps = [];
+        (this.data.studyPlan || []).forEach((phase) => {
+            if (Array.isArray(phase.focusResIds) && phase.focusResIds.length > 0) {
+                phase.focusResIds.forEach((resId) => {
+                    const resObj = this.getResolutionById(resId);
+                    if (!resObj) return;
+                    steps.push({
+                        kind: 'resolution',
+                        phaseId: phase.id,
+                        phaseName: phase.phase,
+                        resId: resObj.id,
+                        title: `${phase.phase}: ${resObj.name} (${resObj.formula.join(' → ')})`,
+                        description: `Escucha y practica "${resObj.name}" en la partitura y en las digitaciones del mástil (${this.getDisplayNoteName(phase.practiceKey)}, ${phase.studyBpm} BPM).`,
+                        phase
+                    });
+                });
+            }
+            steps.push({
+                kind: 'repertoire',
+                phaseId: phase.id,
+                phaseName: phase.phase,
+                title: `${phase.phase} en Repertorio: ${phase.standardLabel}`,
+                description: `Aplicación real sobre ${phase.standardLabel} (${phase.studyBpm} BPM): observa en verde las resoluciones de esta fase equilibradas con aproximaciones métricas y arpegios pivote.`,
+                phase
+            });
+        });
+        return steps;
+    },
+
+    startGuidedMode: function (startIdx = 0) {
+        this.state.guidedModeActive = true;
+        if (this.elements.guidedSessionBar) {
+            this.elements.guidedSessionBar.classList.remove('hidden');
+        }
+        const steps = this.getGuidedCurriculumSteps();
+        // Si ya hay fases completadas y startIdx === 0, retomar en el primer paso de una fase pendiente
+        let targetIdx = startIdx;
+        if (startIdx === 0 && this.state.studyPlanCompleted.length > 0) {
+            const completedSet = new Set(this.state.studyPlanCompleted);
+            const firstPending = steps.findIndex(s => !completedSet.has(s.phaseId));
+            if (firstPending !== -1) targetIdx = firstPending;
+        }
+        this.runGuidedStep(targetIdx);
+    },
+
+    runGuidedStep: function (index) {
+        const steps = this.getGuidedCurriculumSteps();
+        if (steps.length === 0) return;
+        const safeIdx = Math.max(0, Math.min(steps.length - 1, index));
+        this.state.guidedStepIndex = safeIdx;
+        const step = steps[safeIdx];
+
+        if (this.elements.guidedStepBadge) {
+            this.elements.guidedStepBadge.textContent = `Paso ${safeIdx + 1} de ${steps.length}`;
+        }
+        if (this.elements.guidedStepTitle) {
+            this.elements.guidedStepTitle.textContent = step.title;
+        }
+        if (this.elements.guidedStepDesc) {
+            this.elements.guidedStepDesc.textContent = step.description;
+        }
+        if (this.elements.guidedProgressFill) {
+            this.elements.guidedProgressFill.style.width = `${Math.round(((safeIdx + 1) / steps.length) * 100)}%`;
+        }
+        if (this.elements.guidedPrevBtn) {
+            this.elements.guidedPrevBtn.disabled = safeIdx === 0;
+            this.elements.guidedPrevBtn.style.opacity = safeIdx === 0 ? '0.45' : '1';
+        }
+        if (this.elements.guidedNextBtn) {
+            this.elements.guidedNextBtn.textContent = safeIdx === steps.length - 1
+                ? 'Finalizar Plan ✓'
+                : 'Completar y Siguiente →';
+        }
+
+        if (step.kind === 'resolution') {
+            this.stopPlayback();
+            this.elements.rootNoteSelector.value = step.phase.practiceKey || 'C';
+            this.elements.scaleSelect.value = step.phase.practiceScale || 'BluesMajor';
+            this.state.resolutionOctave = step.phase.octave || 3;
+            this.state.progressionOctave = step.phase.octave || 3;
+            this.elements.octaveSelect.value = String(this.state.resolutionOctave);
+            this.applyStandardBpm({ bpm: step.phase.studyBpm || 100 });
+            this.state.activeResolutionId = step.resId;
+            this.state.activeFingeringIndex = 0;
+            this.state.selectedResolutions = [step.resId];
+            this.focusWorkflowSection('resolutions');
+            this.updateUI();
+            if (this.elements.panelInspector) {
+                this.elements.panelInspector.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        } else {
+            this.applyStudyStepToRepertoire(step.phase);
+        }
+    },
+
+    playCurrentGuidedStep: async function () {
+        const steps = this.getGuidedCurriculumSteps();
+        const step = steps[this.state.guidedStepIndex];
+        if (!step) return;
+        if (step.kind === 'resolution') {
+            await this.playActiveResolution();
+        } else {
+            await this.playProgression();
+        }
+    },
+
+    nextGuidedStep: function () {
+        const steps = this.getGuidedCurriculumSteps();
+        const current = steps[this.state.guidedStepIndex];
+        if (current && current.kind === 'repertoire') {
+            this.toggleStudyStepCompleted(current.phaseId, true);
+        }
+        if (this.state.guidedStepIndex >= steps.length - 1) {
+            this.showMessage('¡Felicidades! Completaste todo el Plan de Trabajo Guiado con las 11 resoluciones aplicadas al repertorio.', 'success');
+            this.exitGuidedMode();
+            return;
+        }
+        this.runGuidedStep(this.state.guidedStepIndex + 1);
+    },
+
+    prevGuidedStep: function () {
+        if (this.state.guidedStepIndex > 0) {
+            this.runGuidedStep(this.state.guidedStepIndex - 1);
+        }
+    },
+
+    exitGuidedMode: function () {
+        this.stopPlayback();
+        this.state.guidedModeActive = false;
+        if (this.elements.guidedSessionBar) {
+            this.elements.guidedSessionBar.classList.add('hidden');
+        }
+        this.focusWorkflowSection('resolutions');
+    },
+
+    // =========================================================================
+    // MODO CLARO / OSCURO (CLARO PREDETERMINADO)
+    // =========================================================================
+    initTheme: function () {
+        let saved = 'light';
+        try {
+            const raw = localStorage.getItem('resolucionesBluesTheme');
+            if (raw === 'dark' || raw === 'light') saved = raw;
+        } catch { /* sin localStorage */ }
+        this.applyTheme(saved);
+    },
+
+    applyTheme: function (theme) {
+        const safeTheme = theme === 'dark' ? 'dark' : 'light';
+        this.state.theme = safeTheme;
+        document.body.classList.toggle('theme-light', safeTheme === 'light');
+        if (this.elements.themeToggleButton) {
+            this.elements.themeToggleButton.textContent = safeTheme === 'light'
+                ? '🌙 Modo Oscuro'
+                : '☀️ Modo Claro';
+        }
+        try {
+            localStorage.setItem('resolucionesBluesTheme', safeTheme);
+        } catch { /* ignorar */ }
+    },
+
+    toggleTheme: function () {
+        this.applyTheme(this.state.theme === 'light' ? 'dark' : 'light');
+    },
+
+    // =========================================================================
+    // PLAN DE TRABAJO GUIADO (APLICADO AL REPERTORIO)
+    // =========================================================================
+    loadStudyPlanProgress: function () {
+        try {
+            const raw = localStorage.getItem('resolucionesBluesStudyPlan');
+            const parsed = raw ? JSON.parse(raw) : [];
+            this.state.studyPlanCompleted = Array.isArray(parsed) ? parsed : [];
+        } catch {
+            this.state.studyPlanCompleted = [];
+        }
+    },
+
+    persistStudyPlanProgress: function () {
+        try {
+            localStorage.setItem('resolucionesBluesStudyPlan', JSON.stringify(this.state.studyPlanCompleted));
+        } catch { /* ignorar */ }
+    },
+
+    toggleStudyStepCompleted: function (stepId, checked) {
+        const set = new Set(this.state.studyPlanCompleted);
+        if (checked) set.add(stepId);
+        else set.delete(stepId);
+        this.state.studyPlanCompleted = Array.from(set);
+        this.persistStudyPlanProgress();
+        this.renderStudyPlanUI();
+    },
+
+    practiceStudyStepResolution: async function (step) {
+        this.stopPlayback();
+        if (step.practiceKey) {
+            this.elements.rootNoteSelector.value = step.practiceKey;
+        }
+        if (step.practiceScale) {
+            this.elements.scaleSelect.value = step.practiceScale;
+        }
+        if (step.octave) {
+            this.state.resolutionOctave = step.octave;
+            this.state.progressionOctave = step.octave;
+            this.elements.octaveSelect.value = String(step.octave);
+        }
+        if (step.studyBpm) {
+            this.applyStandardBpm({ bpm: step.studyBpm });
+        }
+
+        const firstResId = (step.focusResIds && step.focusResIds.length > 0) ? step.focusResIds[0] : 'major-0';
+        this.state.activeResolutionId = firstResId;
+        this.state.activeFingeringIndex = 0;
+        this.state.selectedResolutions = step.focusResIds ? [...step.focusResIds] : ['major-0', 'minor-0'];
+
+        this.focusWorkflowSection('resolutions');
+        this.updateUI();
+        if (this.elements.panelInspector) {
+            this.elements.panelInspector.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        this.showMessage(`${step.phase}: practicando resoluciones a ${step.studyBpm} BPM.`, 'success');
+        await this.playActiveResolution();
+    },
+
+    applyStudyStepToRepertoire: function (step) {
+        this.stopPlayback();
+        if (this.elements.progressionStyleSelect) {
+            this.elements.progressionStyleSelect.value = step.style;
+            this.populateStandardsForStyle(step.style, step.standardId);
+        }
+        if (this.elements.progressionSelect && step.standardId) {
+            this.elements.progressionSelect.value = step.standardId;
+        }
+        this.updateProgressionKeySelector('original');
+        if (step.octave) {
+            this.state.progressionOctave = step.octave;
+            this.syncProgressionOctaveButtons();
+        }
+        this.focusWorkflowSection('progression');
+        this.generateProgression({
+            focusResolutionIds: step.focusResIds,
+            customBpm: step.studyBpm
+        });
+        if (this.elements.progressionPanel) {
+            this.elements.progressionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        this.showMessage(`${step.phase} aplicada en ${step.standardLabel} (${step.studyBpm} BPM).`, 'success');
+    },
+
+    renderStudyPlanUI: function () {
+        const grid = this.elements.studyPlanGrid;
+        if (!grid) return;
+        const plan = this.data.studyPlan || [];
+        const completedSet = new Set(this.state.studyPlanCompleted);
+        const doneCount = plan.filter(s => completedSet.has(s.id)).length;
+        const pct = plan.length > 0 ? Math.round((doneCount / plan.length) * 100) : 0;
+
+        if (this.elements.studyPlanProgressBadge) {
+            this.elements.studyPlanProgressBadge.textContent = `${doneCount} / ${plan.length} fases`;
+        }
+        if (this.elements.studyPlanProgressFill) {
+            this.elements.studyPlanProgressFill.style.width = `${pct}%`;
+        }
+
+        grid.innerHTML = '';
+        plan.forEach((step) => {
+            const isDone = completedSet.has(step.id);
+            const card = document.createElement('div');
+            card.className = `study-step-card${isDone ? ' completed' : ''}`;
+
+            card.innerHTML = `
+                <div class="study-step-top">
+                    <span class="study-phase-badge">${step.phase}</span>
+                    <label class="study-check-label">
+                        <input type="checkbox" ${isDone ? 'checked' : ''} aria-label="Marcar ${step.phase} como completada">
+                        <span>${isDone ? 'Completada' : 'Pendiente'}</span>
+                    </label>
+                </div>
+                <h3 class="study-step-title">${step.title}</h3>
+                <p class="study-step-goal">${step.goal}</p>
+                <div class="study-step-meta">
+                    <span class="study-meta-res">Resoluciones: ${step.resLabel}</span>
+                    <span class="study-meta-rep">Repertorio: ${step.standardLabel} · ${step.studyBpm} BPM</span>
+                </div>
+                <div class="study-step-actions">
+                    <button type="button" class="study-action-btn study-btn-practice">🎸 Estudiar Resolución</button>
+                    <button type="button" class="study-action-btn study-btn-repertoire">🎼 Aplicar al Repertorio</button>
+                </div>
+            `;
+
+            const checkbox = card.querySelector('input[type="checkbox"]');
+            checkbox.addEventListener('change', () => {
+                this.toggleStudyStepCompleted(step.id, checkbox.checked);
+            });
+            card.querySelector('.study-btn-practice').addEventListener('click', () => {
+                this.practiceStudyStepResolution(step);
+            });
+            card.querySelector('.study-btn-repertoire').addEventListener('click', () => {
+                this.applyStudyStepToRepertoire(step);
+            });
+
+            grid.appendChild(card);
+        });
+    },
+
     // Enfoca una sección de trabajo y minimiza las secciones inactivas
     focusWorkflowSection: function (mode) {
         const el = this.elements;
@@ -3848,14 +4792,20 @@ const App = {
             this.setPanelCollapsed(el.panelMinor, false);
             this.setPanelCollapsed(el.panelInspector, false);
             this.setPanelCollapsed(el.panelFinalCombination, true);
+            this.setPanelCollapsed(el.studyPlanPanel, true);
             this.setPanelCollapsed(el.progressionPanel, true);
             this.setPanelCollapsed(el.panelFavorites, true);
         } else if (mode === 'combination') {
             this.setPanelCollapsed(el.panelFinalCombination, false);
+            this.setPanelCollapsed(el.studyPlanPanel, true);
             this.setPanelCollapsed(el.progressionPanel, true);
             this.setPanelCollapsed(el.panelFavorites, true);
         } else if (mode === 'progression') {
             this.setPanelCollapsed(el.progressionPanel, false);
+            this.setPanelCollapsed(el.panelFinalCombination, true);
+            this.setPanelCollapsed(el.panelFavorites, true);
+        } else if (mode === 'study-plan') {
+            this.setPanelCollapsed(el.studyPlanPanel, false);
             this.setPanelCollapsed(el.panelFinalCombination, true);
             this.setPanelCollapsed(el.panelFavorites, true);
         }
