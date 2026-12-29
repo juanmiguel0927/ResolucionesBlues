@@ -1,4 +1,4 @@
-const CACHE_NAME = 'resoluciones-blues-v1';
+const CACHE_NAME = 'resoluciones-blues-v2';
 const LOCAL_ASSETS = [
   './',
   './index.html',

@@ -189,8 +189,9 @@ body {
     background-color: #0C1821;
     color: #E0E0E0;
     display: flex;
-    justify-content: center;
-    align-items: flex-start;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
     margin: 0;
     padding: 1rem;
     min-height: 100vh;
