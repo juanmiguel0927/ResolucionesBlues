@@ -19,6 +19,7 @@ const App = {
         useMelodicElaborations: true,
         guidedModeActive: false,
         guidedStepIndex: 0,
+        activeMobileTab: 'inicio',
         activeProgressionFretBarIdx: -1,
         randomSequence: [],
         selectedResolutions: [],
@@ -497,6 +498,7 @@ const App = {
             exportProgressionPdfButton: document.getElementById('export-progression-pdf-button'),
             welcomeModeBackdrop: document.getElementById('welcome-mode-backdrop'),
             welcomeModeModal: document.getElementById('welcome-mode-modal'),
+            mobileBottomNav: document.getElementById('mobile-bottom-nav'),
             chooseGuidedModeBtn: document.getElementById('choose-guided-mode-btn'),
             chooseFreeModeBtn: document.getElementById('choose-free-mode-btn'),
             guidedSessionBar: document.getElementById('guided-session-bar'),
@@ -605,6 +607,18 @@ const App = {
             el.volumeRange.addEventListener('input', () => {
                 const vol = parseInt(el.volumeRange.value, 10);
                 this.applyMasterVolume(Number.isNaN(vol) ? 85 : vol);
+            });
+        }
+
+        // Barra de navegación inferior fija (móvil y tablet < 1024px)
+        if (el.mobileBottomNav) {
+            el.mobileBottomNav.addEventListener('click', (event) => {
+                const btn = event.target.closest('.bottom-nav-item[data-tab]');
+                if (!btn) return;
+                const tab = btn.getAttribute('data-tab');
+                if (tab) {
+                    this.setMobileTab(tab, { scrollToTop: true, autoExpand: true });
+                }
             });
         }
 
@@ -4784,10 +4798,51 @@ const App = {
         });
     },
 
+    setMobileTab: function (tabName, options = {}) {
+        const validTabs = ['inicio', 'frases', 'repertorio', 'mas'];
+        const targetTab = validTabs.includes(tabName) ? tabName : 'inicio';
+        this.state.activeMobileTab = targetTab;
+
+        document.querySelectorAll('.tab-section[data-nav-tab]').forEach(sec => {
+            sec.classList.toggle('active-tab', sec.getAttribute('data-nav-tab') === targetTab);
+        });
+
+        if (this.elements.mobileBottomNav) {
+            this.elements.mobileBottomNav.querySelectorAll('.bottom-nav-item[data-tab]').forEach(btn => {
+                const isActive = btn.getAttribute('data-tab') === targetTab;
+                btn.classList.toggle('active', isActive);
+                if (isActive) btn.setAttribute('aria-current', 'page');
+                else btn.removeAttribute('aria-current');
+            });
+        }
+
+        // Al cambiar de pestaña manualmente en móvil/tablet, asegurar que su contenido esté desplegado
+        if (options.autoExpand) {
+            const el = this.elements;
+            if (targetTab === 'inicio') {
+                this.setPanelCollapsed(el.panelMajor, false);
+                this.setPanelCollapsed(el.panelMinor, false);
+                this.setPanelCollapsed(el.panelInspector, false);
+            } else if (targetTab === 'frases') {
+                this.setPanelCollapsed(el.panelFinalCombination, false);
+            } else if (targetTab === 'repertorio') {
+                this.setPanelCollapsed(el.progressionPanel, false);
+            } else if (targetTab === 'mas') {
+                this.setPanelCollapsed(el.studyPlanPanel, false);
+                this.setPanelCollapsed(el.panelFavorites, false);
+            }
+        }
+
+        if (options.scrollToTop && window.innerWidth < 1024) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    },
+
     // Enfoca una sección de trabajo y minimiza las secciones inactivas
     focusWorkflowSection: function (mode) {
         const el = this.elements;
         if (mode === 'resolutions') {
+            this.setMobileTab('inicio');
             this.setPanelCollapsed(el.panelMajor, false);
             this.setPanelCollapsed(el.panelMinor, false);
             this.setPanelCollapsed(el.panelInspector, false);
@@ -4796,15 +4851,18 @@ const App = {
             this.setPanelCollapsed(el.progressionPanel, true);
             this.setPanelCollapsed(el.panelFavorites, true);
         } else if (mode === 'combination') {
+            this.setMobileTab('frases');
             this.setPanelCollapsed(el.panelFinalCombination, false);
             this.setPanelCollapsed(el.studyPlanPanel, true);
             this.setPanelCollapsed(el.progressionPanel, true);
             this.setPanelCollapsed(el.panelFavorites, true);
         } else if (mode === 'progression') {
+            this.setMobileTab('repertorio');
             this.setPanelCollapsed(el.progressionPanel, false);
             this.setPanelCollapsed(el.panelFinalCombination, true);
             this.setPanelCollapsed(el.panelFavorites, true);
         } else if (mode === 'study-plan') {
+            this.setMobileTab('mas');
             this.setPanelCollapsed(el.studyPlanPanel, false);
             this.setPanelCollapsed(el.panelFinalCombination, true);
             this.setPanelCollapsed(el.panelFavorites, true);
@@ -4931,6 +4989,10 @@ const App = {
 
         const targetEl = document.querySelector(step.selector);
         if (targetEl) {
+            const parentTabSec = targetEl.closest('.tab-section[data-nav-tab]');
+            if (parentTabSec) {
+                this.setMobileTab(parentTabSec.getAttribute('data-nav-tab'));
+            }
             targetEl.classList.add('tutorial-spotlight');
             targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
